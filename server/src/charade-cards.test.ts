@@ -144,10 +144,10 @@ describe('fel och rätt tryck', () => {
     const answer = prompt(game)
     const card = right(game, 'c')
     const one = tap(game, 'b', right(game, 'b'), CLOCK)!
-    expect(seen(one, undefined, CLOCK)).toMatchObject({ finished: false, correct: [2], points: [0, 80, 0] })
+    expect(seen(one, undefined, CLOCK)).toMatchObject({ finished: false, correct: [2], points: [40, 80, 0] })
     expect(seen(one, undefined, CLOCK)).not.toHaveProperty('answer')
     const done = tap(one, 'c', card, CLOCK + 20000)!
-    expect(seen(done, undefined, CLOCK)).toMatchObject({ finished: true, correct: [2, 3], answer, points: [0, 80, 70] })
+    expect(seen(done, undefined, CLOCK)).toMatchObject({ finished: true, correct: [2, 3], answer, points: [40, 80, 70] })
     expect(done.coins).toBeUndefined()
     expect(tap(done, 'c', card, CLOCK + 20001)).toBeUndefined()
   })

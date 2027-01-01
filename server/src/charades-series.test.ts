@@ -190,6 +190,7 @@ describe('poäng och tomtepengar', () => {
     const again = guessersOf(s).includes(a) ? a : b
     s = tap(s, again)
     // a tryckte direkt förra charaden (80) och b efter 20 sekunder (70). Nu trycker en av dem direkt.
+    // Den som visade i stället har fått hälften av 80.
     expect(seen(s).points![s.players.indexOf(again)]).toBe(again === a ? 160 : 150)
     expect(seen(s, again).balance).toBe(0)
     expect(s.game.coins).toBeUndefined()
@@ -206,25 +207,41 @@ describe('poäng och tomtepengar', () => {
     s = tap(tap(s, second), first, s.players, 20000)
     const points = (p: string) => seen(s).points![s.players.indexOf(p)]
     expect([second, first, wrong, silent].map(points)).toEqual([80, 70, 0, 0])
+    // Den som visar får hälften av den bästa, inte av alla (#1397).
+    expect(points(actorOf(s))).toBe(40)
     expect(seen(s)).toMatchObject({ correct: [second, first].map(p => s.players.indexOf(p) + 1), won: [80, 70] })
   })
 
-  it('delar ut efter sista charaden, och den som har visat får lika mycket som bästa gissaren', () => {
+  // Ägaren 2027-01-01 (#1397): alla rundor summeras, och den som visar får hälften av bästa gissarens poäng i den rundan.
+  // Ersätter att den som har visat får lika mycket som bästa gissaren totalt.
+  it('delar ut efter sista charaden: egna gissningar och hälften för det man visade', () => {
     // Med tre spelare visar a, b, c, a, b, c.
     let s = started(3)
     s = turn(s, ['b'])
     s = turn(s, ['a'])
     s = turn(s, ['a'])
     s = turn(turn(turn(s, ['c']), []), [])
-    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Var och en kunde gissa fyra gånger, så snittet är
-    // 40, 20 och 20 (#1242). Alla har visat, så alla får 40.
-    expect(seen(s).payouts).toEqual([40, 40, 40])
-    expect(s.game.coins).toEqual({ a: 40, b: 40, c: 40 })
+    // a: 160 för gissningar och 40 + 40 för att ha visat. b: 80 + 40. c: 80 + 40. Alla kunde få fyra gissningar och två halva.
+    expect(seen(s).points).toEqual([240, 120, 120])
+    expect(seen(s).payouts).toEqual([48, 24, 24])
+    expect(s.game.coins).toEqual({ a: 48, b: 24, c: 24 })
     const list = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
-    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[40, 40], [40, 40], [40, 40]])
+    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[48, 48], [24, 24], [24, 24]])
   })
 
-  it('den som inte har visat får sina egna poäng', () => {
+  it('två spelare med olika snabba gissningar får olika många tomtepengar', () => {
+    let s = started(2)
+    while (!seen(s).finished) {
+      const [guesser] = guessersOf(s)
+      s = tap(s, guesser, s.players, guesser === 'a' ? 0 : 60000)
+      if (!seen(s).payouts) s = klar(s)
+    }
+    const { a, b } = s.game.coins!
+    // a gissar direkt (80) och b efter en minut (50): 80 + 25 mot 50 + 40, delat med en och en halv.
+    expect([a, b]).toEqual([70, 60])
+  })
+
+  it('den som varken gissar rätt eller visar får inget', () => {
     let s = started(8)
     const actors: string[] = []
     const best = s.players.find(p => p !== actorOf(s))!
@@ -233,11 +250,11 @@ describe('poäng och tomtepengar', () => {
       actors.push(actor)
       s = turn(s, actor === best ? [] : [best])
     }
-    // Snittet av de charader man kunde gissa (#1242).
-    const top = Math.round(seen(s).points![s.players.indexOf(best)]! / actors.filter(actor => actor !== best).length)
-    expect(top).toBeGreaterThan(0)
     for (const [index, player] of s.players.entries()) {
-      expect(seen(s).payouts![index]).toBe(actors.includes(player) || player === best ? top : 0)
+      const own = seen(s).payouts![index]!
+      if (player === best) expect(own).toBe(Math.max(...seen(s).payouts!))
+      else if (actors.includes(player)) expect(own).toBeGreaterThan(0)
+      else expect(own).toBe(0)
     }
   })
 
@@ -268,8 +285,8 @@ describe('poäng och tomtepengar', () => {
     s = { ...s, game: play(s.game, { type: 'leave', player: 'c' }, ctx(s.now, ['a', 'b']))!, players: s.players }
     while (!seen(s).finished) s = turn(s)
     expect(s.game.coins?.c).toBeUndefined()
-    // En rätt gissning på tre möjliga: 80 delat på tre (#1242).
-    expect(s.game.coins).toEqual({ a: 27, b: 27 })
+    // a visade två gånger och fick hälften av 80 en gång. b gissade rätt en gång. Delat på det var och en hade chansen till.
+    expect(s.game.coins!.b).toBeGreaterThan(s.game.coins!.a!)
   })
 })
 

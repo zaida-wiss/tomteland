@@ -65,7 +65,7 @@ it('mobilen visar efter charaden bara det egna och hänvisar till TV:n', () => {
 it('säger vad man fick när julcharaderna är slut', () => {
   const done = { finished: true, answer: 'En katt', correct: [2], payouts: [100, 100, 0, 0] }
   expect(text(html(done))).toContain('Julcharaderna är slut')
-  expect(text(html(done))).toContain('Den som har visat får lika mycket som den som gissat bäst')
+  expect(text(html(done))).toContain('Den som visar får hälften av bästa gissningen')
   expect(text(html({ ...done, seat: 1 }, false))).toContain('Du fick 100 tomtepengar')
   expect(text(html({ ...done, seat: 3 }, false))).toContain('Du fick inga tomtepengar')
 })
@@ -171,7 +171,7 @@ it('tre på samma val visas som hela nissar, fyra eller fler som ansikten', () =
 it('poängen förklaras i ett sammanhängande stycke', () => {
   const tv = outcome({ correct: [2], wrong: [], payouts: [50, 50, 0, 0] })
   expect(tv.match(/charad-poang/g)).toHaveLength(1)
-  expect(text(tv.split('charad-poang')[1]!)).toContain('Julcharaderna är slut. Den som har visat får lika mycket som den som gissat bäst.')
+  expect(text(tv.split('charad-poang')[1]!)).toContain('Julcharaderna är slut. Den som visar får hälften av bästa gissningen.')
 })
 
 it('lagens utfall visar vem som valde vad', () => {

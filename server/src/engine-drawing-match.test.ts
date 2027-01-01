@@ -40,11 +40,11 @@ describe('Rita-gissa: alla gissar själva', () => {
     m.begin()
     m.guess('b')
     expect(m.seen().stage).toBe('drawing')
-    expect(m.seen().match).toMatchObject({ points: [0, 80, 0], correct: [2], won: [80] })
+    expect(m.seen().match).toMatchObject({ points: [40, 80, 0], correct: [2], won: [80] })
     m.wait(20000)
     m.guess('c')
     expect(m.seen()).toMatchObject({ stage: 'finished', word: m.turn().word })
-    expect(m.seen().match).toMatchObject({ points: [0, 80, 70], correct: [2, 3], won: [80, 70] })
+    expect(m.seen().match).toMatchObject({ points: [40, 80, 70], correct: [2, 3], won: [80, 70] })
     expect(m.game.coins?.b ?? 0).toBe(0)
   })
 
@@ -72,13 +72,31 @@ describe('Rita-gissa: alla gissar själva', () => {
     }
     expect(drawers).toEqual(Array.from({ length: 6 }, (_, i) => players[i % count]))
     // a gissade alltid rätt direkt, så snittet av de teckningar a kunde gissa är 80 (#1242).
-    const top = 80
-    // Den som har ritat får lika mycket som den som gissat bäst.
-    for (const player of players) expect(m.game.coins![player]).toBe(top)
-    expect(m.seen().match!.payouts).toEqual(players.map(() => top))
+    // Ägaren 2027-01-01 (#1397): den som ritar får hälften av bästa gissarens poäng i den omgången, och allt läggs ihop.
+    // Ersätter att ritaren får lika mycket som bästa gissaren totalt. a har själv ritat utan att någon gissade.
+    const drawn = (player: string) => drawers.filter(p => p === player).length
+    const share = (points: number, player: string) => Math.round(points / (6 - drawn(player) + drawn(player) / 2))
+    const expected = players.map(p => p === 'a' ? share(80 * (6 - drawn('a')), 'a') : share(40 * drawn(p), p))
+    expect(players.map(player => m.game.coins![player])).toEqual(expected)
+    expect(expected.slice(1).every(amount => amount > 0 && amount < expected[0]!)).toBe(true)
+    expect(m.seen().match!.payouts).toEqual(expected)
     m.wait(10000)
     m.run({ type: 'sync' })
-    expect(m.game.coins!.a).toBe(top)
+    expect(m.game.coins!.a).toBe(expected[0])
+  })
+
+  // #1397: den som är kvar förlorar inget på att de andra lämnar mitt i teckningen.
+  it('en teckning som avbryts för att de andra lämnar räknas inte för ritaren', () => {
+    const m = match(['a', 'b'])
+    m.begin()
+    m.guess(m.drawer() === 'a' ? 'b' : 'a')
+    m.wait(120000)
+    m.wait(10000)
+    const drawer = m.drawer()
+    m.begin()
+    m.run({ type: 'leave', player: drawer === 'a' ? 'b' : 'a' })
+    for (let i = 0; i < 4 && !m.game.coins?.[drawer]; i++) m.wait(120000)
+    expect(m.game.coins).toEqual({ [drawer]: 80 })
   })
 
   // #1288: alla ritar. Sex turer bara när kortare spel väljs.

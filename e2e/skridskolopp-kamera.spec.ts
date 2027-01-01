@@ -81,8 +81,9 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
     await phones[0]!.screenshot({ path: shots + '/mobil-aker.png' })
     await tv.screenshot({ path: shots + '/tv-aker.png' })
   }
-  // Heat 2: inget test igen, bara turen och nedräkningen.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 70000 })
+  // #1399: hela vägen i mål med bara kameran. Man åker ensam, så heatet slutar i samma stund, och inget annat än mål kan
+  // avsluta det före tidsgränsen på 2,5 minuter. Heat 2: inget test igen, bara turen och nedräkningen.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 100000 })
   await expect(phones[1]!.getByText('Din tur!')).toBeVisible()
   for (const phone of phones) await phone.close()
 })
@@ -101,11 +102,16 @@ test('provläget för hinderbanan: samma steg, gröna zoner och streck att hoppa
   await expect(page.locator('.akar-streck')).toHaveCount(4)
   await expect(page.locator('.akar-hopp')).toContainText('HOPPA')
   await expect(page.locator('.akar-duck')).toContainText('DUCKA')
-  await expect(page.locator('.akar-hopp')).toHaveCSS('border-bottom-style', 'solid')
-  // Armrörelser lurar inte linjen uppåt: den ligger kvar nära golvet.
-  const picture = (await page.locator('.akar-bild').boundingBox())!, low = (await page.locator('.akar-hopp').boundingBox())!
-  expect(low.y + low.height).toBeGreaterThan(picture.y + picture.height * .75)
-  await expect(page.locator('.akar-duck')).toHaveCSS('border-top-style', 'dashed')
+  await expect(page.locator('.akar-hopp')).toHaveCSS('border-top-style', 'solid')
+  // Ägaren 2027-01-01 (#1401): strecken bildar en ruta från knäna till bröstet. Ersätter linjer över hela bredden.
+  const box = (name: string) => page.locator(name).first().boundingBox().then(b => b!)
+  const [bild, ruta, arm, ben] = [await box('.akar-bild'), await box('.akar-ruta'), await box('.akar-streck[data-side=left][data-del=arm]'), await box('.akar-streck[data-side=left][data-del=ben]')]
+  expect(ruta.width).toBeLessThan(bild.width * .95)
+  expect(ruta.height).toBeGreaterThan(bild.height * .2)
+  for (const side of [arm, ben]) expect(Math.abs(side.x + side.width / 2 - ruta.x)).toBeLessThan(8)
+  expect(Math.abs(arm.y - ruta.y)).toBeLessThan(8)
+  expect(Math.abs(ben.y + ben.height - ruta.y - ruta.height)).toBeLessThan(8)
+  await expect(page.locator('.akar-duck')).toHaveCSS('border-bottom-style', 'dashed')
   // Bara rullstolssymbolen ger knappar.
   await expect(page.getByRole('button', { name: /^(Vänster|Höger|Hoppa|Ducka|Ta fart)$/ })).toHaveCount(0)
   expect(await violations(page)).toEqual([])
@@ -113,8 +119,8 @@ test('provläget för hinderbanan: samma steg, gröna zoner och streck att hoppa
   if (shots) await page.screenshot({ path: shots + '/hinder-steg.png' })
 })
 
-// Ägaren 2026-12-28 (#1159): ”Vi ska ha en linje att hoppa över också”. Båda strecken syns hela tiden.
-test('hopp- och ducklinjen syns från första stund, med pil och ord, på en liten mobil', async ({ page }) => {
+// Ägaren 2026-12-28 (#1159): ”Vi ska ha en linje att hoppa över också”. Sedan 2027-01-01 (#1401) är de rutans under- och överkant.
+test('rutan med HOPPA och DUCKA syns från första stund, med pil och ord, på en liten mobil', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
   await drawnSway(page)
   await page.goto('/?prova=skridskor')
@@ -125,13 +131,13 @@ test('hopp- och ducklinjen syns från första stund, med pil och ord, på en lit
   const picture = (await page.locator('.akar-bild').boundingBox())!
   for (const line of [hopp, duck]) {
     const box = (await line.boundingBox())!
-    expect(box.width).toBeGreaterThanOrEqual(picture.width - 1)
+    expect(box.width).toBeGreaterThan(picture.width * .3)
     expect(box.y).toBeGreaterThanOrEqual(picture.y - 1)
     expect(box.y + box.height).toBeLessThanOrEqual(picture.y + picture.height + 1)
   }
-  // Hopplinjen ligger nära golvet, under ducklinjen.
+  // Hoppa upp i rutan nedifrån, ducka ner i den uppifrån.
   const low = (await hopp.boundingBox())!
-  expect(low.y + low.height).toBeGreaterThan(picture.y + picture.height * .75)
+  expect(low.y).toBeGreaterThan(picture.y + picture.height * .5)
   expect((await duck.boundingBox())!.y).toBeLessThan(low.y)
   await expectNothingCut(page, 'hopplinjen')
   if (shots) await page.screenshot({ path: shots + '/hinder-linjer.png' })

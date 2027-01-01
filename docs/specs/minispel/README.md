@@ -146,7 +146,7 @@ Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till
 
 | Minispel | Så räknas det |
 |---|---|
-| Julcharader, Rita-gissa | Poäng efter tiden, snittet av de charader eller teckningar man kunde gissa. Den som har visat eller ritat får lika mycket som bästa gissaren |
+| Julcharader, Rita-gissa | Poäng efter tiden för varje gissning, och hälften av bästa gissningen när man visar eller ritar. Allt läggs ihop och delas på det man hade chansen till: gissningar räknas hela, egna visningar halva |
 | Sorteringskampen, Ballongtävlingen | Poäng efter tiden |
 | Skridskoloppet | 1 per skär, 2 per diagonalt, högst 40. Den som når mål får 40 till 0 till efter tiden |
 | Skridskoåkningen | Poäng efter tiden, snittet av de omgångar man åkte |
@@ -167,7 +167,7 @@ Alla som är med får göra spelets moment (visa, rita, hålla, åka, sortera el
 | Julcharader, Rita-gissa | Så många turer att största laget hinner, minst sex | Dubbelt så många turer |
 | Säker på det? | Sex lag, en tur var (lagen gör utmaningen tillsammans) | Två turer var, minst sex |
 | Gissa tiden, Sorteringskampen, Ballongtävlingen, Skridskoloppet | Alla är med | Spelet en gång till, poängen läggs ihop |
-| Skridskoåkningen | Två i taget, minst sex omgångar, alla åker | Spelet en gång till från 12 spelare |
+| Skridskoåkningen | Två i taget, alla åker två gånger, en gång per varv från 12 spelare | Spelet en gång till från 12 spelare |
 | Paketet | Fler omgångar än tre bara om någon ansluten aldrig har hållit paketet | Undantaget |
 | Would you rather, Reaktionsfoto, Bokstavsgröten | Alla samtidigt | Egna omgångar, inget ändrat |
 

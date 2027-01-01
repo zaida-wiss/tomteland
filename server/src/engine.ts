@@ -1,4 +1,5 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
+import { showPoints } from './timePoints.js'
 import { presentation, framkommet, alarmText } from './presentation.js'
 import { NISSAR, NISSE_IDS } from './nisseTexter.js'
 import { explanation, sampleCatalogue } from './story-blocks.js'
@@ -370,7 +371,11 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
       const match = game.drawingMatch
       if (!next || !match) return
       if (next.correct.length === current.correct.length) return put(next)
-      return { ...put(next)!, drawingMatch: { ...match, points: { ...match.points, [command.player]: (match.points[command.player] ?? 0) + next.won!.at(-1)! } } }
+      const won = next.won!.at(-1)!
+      const points = { ...match.points, [command.player]: (match.points[command.player] ?? 0) + won }
+      // Den första som gissar rätt är den bästa. Ritaren får hälften av det (#1397).
+      if (!current.correct.length) points[current.drawer] = (points[current.drawer] ?? 0) + showPoints(won)
+      return { ...put(next)!, drawingMatch: { ...match, points } }
     }
   }
 }

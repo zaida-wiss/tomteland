@@ -161,7 +161,7 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
       <CharadeChoices round={round} nisse={nisse} profiles={profiles} />
       <p className="charad-poang">
         {!correct.length && 'Ingen gissade rätt. '}
-        {round.payouts && <><strong>Julcharaderna är slut.</strong> Den som har visat får lika mycket som den som gissat bäst.</>}
+        {round.payouts && <><strong>Julcharaderna är slut.</strong> Den som visar får hälften av bästa gissningen.</>}
       </p>
     </>
   )

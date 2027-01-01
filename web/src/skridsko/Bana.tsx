@@ -67,7 +67,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
   const elapsed = useElapsed(skating)
   const rak = useSyncExternalStore(lyssna, mindreRorelse, mindreRorelse)
   const racers = skating.racers.map(r => ({ ...r, here: r.ms !== undefined || r.out ? r.pos : Math.min(r.stop, r.pos + elapsed / skating.glide) }))
-  const skaters = racers.filter(r => r.ms === undefined && !r.out)
+  const skaters = racers.filter(r => r.ms === undefined)
   const followed = skaters.length ? skaters : racers
   // Kameran följer mitten av klungan, så att världen kommer närmare.
   const camera = followed.reduce((sum, r) => sum + r.here, 0) / (followed.length || 1) - 1
@@ -85,7 +85,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
   ]
   return (
     <div className="skridsko-scen">
-      <div className="skridsko-bana" data-moving={skating.stage === 'racing' && skaters.length > 0} style={{ '--halvvags': halfway, '--framme': arrived } as CSSProperties}>
+      <div className="skridsko-bana" data-moving={skating.stage === 'racing' && skaters.some(r => !r.out)} style={{ '--halvvags': halfway, '--framme': arrived } as CSSProperties}>
         {[1, halfway, arrived].map((shown, i) => (
           <img key={i} className="skridsko-vy" src={`/bakgrunder/skridskobanan${VYER[i]}.webp`} alt="" style={{ '--zoom': zoom[i], '--syns': shown } as CSSProperties} />
         ))}
@@ -119,7 +119,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
             const { name, portrait } = racer(seat)
             return (
               <li key={seat} data-seat={seat} data-pos={pos} data-lane={lane} data-share={share || undefined} data-act={out ? undefined : act?.move} data-out={out?.kind} style={at(x, y, width * .95, out ? 1.5 : 2 + size)}>
-                {ms !== undefined ? <strong>🏁 {seconds(ms)}</strong> : out ? <strong>💥 {seconds(out.ms)}</strong> : null}
+                {ms !== undefined ? <strong>🏁 {seconds(ms)}</strong> : out ? <strong>💥</strong> : null}
                 {/* Åkarna ritas ovanpå hindren, och de som kraschat under dem som åker. */}
                 {/* Ny nyckel för varje rörelse, så att den spelas upp på nytt. */}
                 <span key={act?.at} className="skridsko-nisse">

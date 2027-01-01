@@ -14,8 +14,9 @@ export const LANES = 4
 /** Var heatets nissar börjar. Den femte delar spår med den första. */
 const START = [1, 2, 0, 3]
 
-/** Minst så många heat. Är man fler än sex blir det fler, eftersom högst två åker samtidigt (#1398). */
-export const ROUNDS = 6
+/** Så många gånger åker var och en per varv: två, eller en när man är många (#1288, #1398). */
+export const rides = (players: number) => players < 12 ? 2 : 1
+/** Så många åker samtidigt, högst (ägaren 2027-01-01, #1398). */
 const HEAT = 2
 /** Banan mäts i tag. */
 export const TRACK = 30
@@ -34,8 +35,8 @@ export const EARLY = 3500
 export const GRACE = 1200
 /** Så länge före ett hinder som man minst hinner se det: en skjuts tar aldrig nissen närmare än så (#1159). */
 export const WARN = 3000
-/** Så länge en omgång där någon kraschat ligger kvar, så att fallet hinner synas. */
-export const LINGER = 3000
+/** Så länge ligger nissen ner efter en krasch. Sedan reser den sig och åker vidare (ägaren 2027-01-01, #1399). */
+export const RISE = 3000
 
 /** Tiderna räknas från omgångens start, så att en paus bara behöver flytta starten. */
 export type Skater = {
@@ -50,7 +51,7 @@ export type Skater = {
   /** Senaste rörelsen, så att den syns på TV:n. */
   act?: { move: Move, at: number }
   ms?: number
-  /** Kraschen: nissen är ute ur omgången och klockan står. */
+  /** Kraschen, medan nissen ligger ner. Klockan går. */
   out?: { kind: Kind, ms: number }
 }
 export type Skating = {
@@ -60,8 +61,6 @@ export type Skating = {
   /** När omgången börjar, efter nedräkningen. */
   start: number
   running?: true
-  /** Så långt in i omgången servern senast räknade, så att samma fall inte väcker den två gånger. */
-  checked?: number
   track: Obstacle[]
   skaters: Record<string, Skater>
   /** Sammanlagd tid över de omgångar som är klara. Den som inte kom i mål får tidsgränsen. */
@@ -70,8 +69,6 @@ export type Skating = {
   reach: Record<string, number>
   /** Poängen för tiden i de omgångar man kom i mål (#1218). Saknas i spel sparade före dess. */
   points?: Record<string, number>
-  /** Vad var och en senast kraschade i, tills hen själv åker igen (#1159). */
-  crashed?: Record<string, NonNullable<Skater['out']>>
   /** Sätts medan spelet är pausat. */
   frozen?: number
   finished?: boolean
@@ -118,11 +115,10 @@ export function restoreSkating(game: Game, draw: Draw = randomInt): Game {
   return { ...game, skating: { ...skating, finished: true, track: drawTrack(draw), skaters: lineUp(Object.keys(skating.skaters)), reach: skating.reach ?? {} } }
 }
 
-// Högst två åker samtidigt (ägaren 2027-01-01, #1398). Minst sex heat, och alla åker lika många gånger, så få som går.
-// Går det inte jämnt ut åker den sista ensam.
+// Högst två åker samtidigt (ägaren 2027-01-01, #1398). Minst två heat, fler när man är många, och alla åker lika
+// många gånger. Går det inte jämnt ut åker den sista ensam.
 function schedule(players: string[]): string[][] {
-  const times = Math.ceil(HEAT * ROUNDS / players.length)
-  const queue = Array.from({ length: times }, () => players).flat()
+  const queue = Array.from({ length: rides(players.length) }, () => players).flat()
   return Array.from({ length: Math.ceil(queue.length / HEAT) }, () => queue.splice(0, HEAT))
 }
 
@@ -134,14 +130,16 @@ export function startSkating(game: Game, context: RoundContext): Game | undefine
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, skating }
 }
 
-const done = (skater: Skater) => skater.ms !== undefined || !!skater.out
+const done = (skater: Skater) => skater.ms !== undefined
+/** När den som ligger ner reser sig. Kraschen avgörs först när det är för sent att rädda sig. */
+const up = (out: NonNullable<Skater['out']>) => out.ms + GRACE + RISE
 /** Nästa rad hinder, eller målet. */
 const target = (skater: Skater) => PLACES[skater.passed] ?? TRACK
 const obstacle = (track: Obstacle[], skater: Skater) => track.find(o => o.at === PLACES[skater.passed] && o.lane === skater.lane)
 const arrival = (skater: Skater) => skater.since + Math.max(0, target(skater) - skater.pos) * GLIDE
 /** Var nissen är `rel` millisekunder efter start. Aldrig förbi ett hinder som inte är avgjort. */
 const position = (skater: Skater, rel: number) =>
-  done(skater) ? skater.pos : Math.min(target(skater), skater.pos + Math.max(0, rel - skater.since) / GLIDE)
+  done(skater) || skater.out ? skater.pos : Math.min(target(skater), skater.pos + Math.max(0, rel - skater.since) / GLIDE)
 /** Rörelsen som tar nissen förbi hindret i sitt spår, om den har gjorts i tid. */
 function saving(next: Obstacle, skater: Skater) {
   const at = arrival(skater)
@@ -152,12 +150,18 @@ function saving(next: Obstacle, skater: Skater) {
 function glide(track: Obstacle[], from: Skater, rel: number): Skater {
   let skater = from
   while (!done(skater)) {
+    if (skater.out) {
+      if (rel < up(skater.out)) break
+      // Uppe igen, förbi hindret. Det som gjordes före kraschen räknas inte till nästa.
+      skater = { ...skater, out: undefined, since: up(skater.out), passed: skater.passed + 1, did: {} }
+      continue
+    }
     const next = obstacle(track, skater), at = arrival(skater)
     if (rel < at) break
     if (!next) return { ...skater, pos: TRACK, since: at, ms: at }
     const move = saving(next, skater)
     if (move) skater = { ...skater, pos: next.at, since: at, passed: skater.passed + 1, act: { move, at } }
-    else if (rel >= at + GRACE) return { ...skater, pos: next.at, since: at, out: { kind: next.kind, ms: at } }
+    else if (rel >= at + GRACE) skater = { ...skater, pos: next.at, since: at, out: { kind: next.kind, ms: at } }
     else break
   }
   return skater
@@ -166,29 +170,24 @@ function glide(track: Obstacle[], from: Skater, rel: number): Skater {
 /** Nästa gång något händer med åkaren. */
 function nextEvent(track: Obstacle[], skater: Skater) {
   if (done(skater)) return Infinity
+  if (skater.out) return up(skater.out)
   const next = obstacle(track, skater)
   return arrival(skater) + (next && !saving(next, skater) ? GRACE : 0)
 }
-/** När en omgång där alla är klara får sluta: direkt, eller en stund efter den sista kraschen. */
-const settled = (skaters: Skater[]) => Math.max(0, ...skaters.flatMap(s => s.out ? [s.out.ms + LINGER] : []))
 
 /** När servern själv ska agera: då omgången börjar, då något händer på banan och vid tidsgränsen. */
 export function skatingCloses(skating: Skating): number {
   if (skating.finished || skating.frozen !== undefined) return Infinity
   if (!skating.running) return skating.start
   const skaters = Object.values(skating.skaters)
-  const fallen = settled(skaters.filter(done))
-  // Ett fall ska ha hunnit synas även när någon annan i heatet är frånkopplad och inte väntas in.
-  const next = skaters.every(done) ? fallen
-    : Math.min(...skaters.map(s => nextEvent(skating.track, s)), fallen > (skating.checked ?? 0) ? fallen : Infinity)
-  return skating.start + Math.min(ROUND_LIMIT, next)
+  return skating.start + (skaters.every(done) ? 0 : Math.min(ROUND_LIMIT, ...skaters.map(s => nextEvent(skating.track, s))))
 }
 
 function advance(skating: Skating, from: Skater, move: Move, at: number): Skater | undefined {
   const rel = at - skating.start
   if (rel < 0) return
   let skater = glide(skating.track, from, rel)
-  if (done(skater)) return skater === from ? undefined : skater
+  if (done(skater) || skater.out) return skater === from ? undefined : skater
   // Ett diagonalt skär (`sprint`) är samma skjuts, dubbelt så lång (#1159).
   const reach = move === 'sprint' ? 2 : 1
   if (move === 'sprint') move = 'push'
@@ -216,20 +215,19 @@ export function moveSkaters(game: Game, moves: { player: string, move: Move, at:
   return changed ? { ...game, skating: { ...skating, running: true, skaters } } : undefined
 }
 
-// Alla anslutna i heatet är i mål eller ute, och ett fall har hunnit synas.
+// Alla anslutna i heatet är i mål.
 function over(game: Game, skating: Skating, context: RoundContext) {
   const rel = context.now - skating.start
   const all = Object.entries(skating.skaters)
   const here = all.filter(([p]) => !game.left.includes(p) && context.online.includes(p))
-  const ready = here.length && here.every(([, s]) => done(s)) ? here : all.every(([, s]) => done(s)) ? all : undefined
-  return rel >= 0 && !!ready && rel >= settled(ready.map(([, s]) => s))
+  return rel >= 0 && (here.length ? here : all).every(([, s]) => done(s))
 }
 
 export function timeoutSkating(game: Game, context: RoundContext): Game | undefined {
   let skating = game.skating!
   if (skatingCloses(skating) > context.now) return
   const rel = context.now - skating.start
-  skating = { ...skating, running: true, checked: rel, skaters: Object.fromEntries(Object.entries(skating.skaters).map(([p, s]) => [p, glide(skating.track, s, rel)])) }
+  skating = { ...skating, running: true, skaters: Object.fromEntries(Object.entries(skating.skaters).map(([p, s]) => [p, glide(skating.track, s, rel)])) }
   return rel >= ROUND_LIMIT || over(game, skating, context) ? endRound(game, skating, context) : { ...game, skating }
 }
 
@@ -255,15 +253,10 @@ function endRound(game: Game, skating: Skating, context: RoundContext): Game {
     const { ms } = skating.skaters[p]!
     points[p] = (points[p] ?? 0) + (ms === undefined ? 0 : timePoints(ms, ROUND_LIMIT))
   }
-  const crashed = { ...skating.crashed }
-  for (const p of raced) {
-    if (skating.skaters[p]!.out) crashed[p] = skating.skaters[p]!.out
-    else delete crashed[p]
-  }
   if (skating.round < skating.heats.length) {
     const round = skating.round + 1
     const next = skating.heats[round - 1]!.filter(p => !game.left.includes(p))
-    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, points, crashed, checked: undefined } }
+    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, points } }
   }
   // Flest poäng vinner. Vid lika går kortast sammanlagd tid före, sedan längst sträcka.
   // Snittet av de omgångar man åkte, så att antalet heat inte ger fler poäng (#1242).
@@ -291,7 +284,7 @@ export function skatingView(game: Game, skating: Skating, player: string | undef
   }
   const own = (name: string, from: Skater) => {
     const skater = glide(skating.track, from, rel)
-    const next = done(skater) || stage !== 'racing' ? undefined : obstacle(skating.track, skater)
+    const next = done(skater) || skater.out || stage !== 'racing' ? undefined : obstacle(skating.track, skater)
     return { ...state(name, from), ...next && { ahead: { kind: next.kind, ...next.side && { side: next.side }, in: Math.max(0, arrival(skater) - rel) } } }
   }
   const mine = player === undefined ? undefined : skating.skaters[player]
@@ -305,7 +298,6 @@ export function skatingView(game: Game, skating: Skating, player: string | undef
     track: player === undefined ? skating.track : [],
     racers: player === undefined ? Object.entries(skating.skaters).filter(([p]) => !game.left.includes(p)).map(([p, skater]) => state(p, skater)) : [],
     ...player === undefined && skating.results && { results: skating.results.map(r => ({ seat: seat(r.player), place: r.place, ms: r.ms, amount: r.amount })) },
-    ...mine && { me: own(player!, mine) },
-    ...!mine && player !== undefined && !skating.finished && skating.crashed?.[player] && { fallen: skating.crashed[player] }
+    ...mine && { me: own(player!, mine) }
   }
 }

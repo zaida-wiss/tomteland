@@ -70,7 +70,7 @@ export type Lean = 'left' | 'right' | 'mid'
 /** `x`: -1 (snödrivan till vänster) till 1. `driftIn`: så länge tills nissen börjar dra åt `side`. */
 export type RaceRacer = { seat: number, pos: number, v: number, x: number, side: Lean, driftIn?: number, ms?: number, out?: { ms: number } }
 export type SkateKind = 'line' | 'branch' | 'hole' | 'drift'
-/** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen. */
+/** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen, medan nissen ligger ner. */
 export type SkateRacer = { seat: number, pos: number, lane: number, stop: number, act?: { move: SkateMove, at: number }, ms?: number, out?: { kind: SkateKind, ms: number } }
 
 export type DrawingTurnView = {
@@ -334,8 +334,6 @@ export interface GameView {
   /** Skridskoloppet (#1107). Kameran lämnar aldrig mobilen. `tau` är glidets tidskonstant i ms, `drift` avdriften per ms. */
   race?: {
     stage: 'countdown' | 'racing' | 'done'
-    /** Bara på mobilen: avåkningen, när man inte längre är med i heatet (#1159). */
-    fallen?: { ms: number }
     round: number
     rounds: number
     length: number
@@ -355,8 +353,6 @@ export interface GameView {
   /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
   skating?: {
     stage: 'countdown' | 'racing' | 'done'
-    /** Bara på mobilen: kraschen från en tidigare omgång, tills man själv åker igen (#1159). */
-    fallen?: { kind: SkateKind, ms: number }
     round: number
     rounds: number
     length: number

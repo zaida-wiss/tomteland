@@ -100,7 +100,7 @@ describe('berättarens skämt i skridskoloppet', () => {
   // Mobiler som gungar hela tiden får inte hålla klockan borta från dem som inte gör något.
   it('märker avåkningen också när bara de andras skär kommer in', () => {
     let game = lean(start('skridskolopp'), 'a')
-    now += 10000
+    now += 5000
     game = lean(game, 'b')
     expect(game.race!.racers.a!.out).toBeDefined()
     expect(quip(game)).toBeDefined()
@@ -111,7 +111,10 @@ describe('berättarens skämt i skridskoloppet', () => {
     game = fall(lean(game, 'a'), 1)
     const first = quip(game)!
     game = run(game, { type: 'narrated', clip: first })
-    game = fall(lean(game, 'b'), 2)
+    // Den första reser sig (#1399) innan den andra åker i drivan.
+    game = lean(game, 'b')
+    while (!game.race!.racers.b!.out) { now = raceCloses(game.race!); game = run(game, { type: 'timeout' }) }
+    expect(game.race!.racers.a!.out).toBeUndefined()
     expect(quip(game)).toBeDefined()
     expect(quip(game)).not.toBe(first)
   })

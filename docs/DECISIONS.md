@@ -3,8 +3,17 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2027-01-01 – Rättvisa poäng i Rita-gissa och Julcharader (ägaren, [#1397](https://github.com/zaida-wiss/tomteland/issues/1397)). Byggt
+Ägaren: ”alla minispel summerar deltagarnas poäng från alla rundor. Samt att det är en rättvis spridning på poängen”. Gissaren får poäng efter tiden. Den som ritar eller visar får hälften av bästa gissarens poäng i den rundan. Alla rundor läggs ihop och räknas om till högst 80. Ersätter att alla som har ritat eller visat får lika mycket som bästa gissaren (#974), som sedan #1288 gav alla samma summa. Hälften och högst 80 var förslaget som ägaren fick, och byggdes efter ”Kör klart allt” utan eget svar på just den frågan. Spel med två varv räknar redan ihop båda. Står i [Rita-gissa](specs/minispel/rita-gissa.md) och [Julcharader](specs/minispel/julcharader.md).
+
+## 2027-01-01 – En ruta från knän till bröst på skridskokameran (ägaren, [#1401](https://github.com/zaida-wiss/tomteland/issues/1401)). Byggt
+Ägaren: ”en fyrkant i mitten av skärmen där man hoppar upp med fötterna och duckar. In i fyrkanten, och att händer och fötter går ut till sidan”, ”Rutan ska anpassa sig i storlek med spelaren. Rutan skall gå från knäna upp till brösten”. Rörelserna mäts som förut. Ersätter linjerna över hela bredden (#1159). Detaljer i [skridskoåkningen](specs/minispel/skridskoakning.md#rutan-ägaren-2027-01-01-1401).
+
+## 2027-01-01 – Man reser sig efter tre sekunder i skridskospelen (ägaren, [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)). Byggt
+Ägaren: ”Det är ingen som klarat något skridskospel än” och ”Ja man ska få resa sig efter 3 sekunder”. Den som kraschar eller åker i snödrivan ligger ner i tre sekunder och åker sedan vidare från samma plats. Klockan går hela tiden. Ersätter att man åker ut vid en krasch (#1077) och i snödrivan (#1107), och att beskedet på mobilen står kvar (#1159). Står i [skridskoåkningen](specs/minispel/skridskoakning.md) och [loppet](specs/minispel/skridskolopp.md).
+
 ## 2027-01-01 – Skridskoåkningen med hinder: högst två samtidigt (ägaren, [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)). Byggt
-Ägaren: ”Det andra skridskospelet med hinder får vara max 2 spelare samtidigt”. Ersätter heat om två till fem (#1052). Antalet heat är en tolkning och står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
+Ägaren: ”Det andra skridskospelet med hinder får vara max 2 spelare samtidigt”. Ersätter heat om två till fem (#1052). Ägaren samma dag: ”Minst 2 åk, fler när man är många”. Ersätter sex omgångar för hinderbanan (#1011, #1052). Tolkningarna står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
 
 ## 2027-01-01 – Skridskoloppet: 2,5 minuter och tomtepengar efter skären (ägaren, [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)). Byggt
 Ägaren: ”det ska vara olika tempon, men jag tycker man kan få 2,5 minuter per spelare att komma i mål även om det går att komma in mycket tidigare. Dessutom behöver man få tomtepengar efter antalet skärningar man gjort”. Ersätter tidsgränsen 60 sekunder och att den som inte når mål får 0 (#1218), bara för loppet. Att hand och ben tillsammans ger dubbel fart är kvar. Ägaren sa ja till förslaget: 1 per skär och 2 per diagonalt, högst 40, och den som når mål får 40 till 0 till efter tiden. Står i [loppet](specs/minispel/skridskolopp.md#tid-och-tomtepengar-ägaren-2027-01-01-1396).

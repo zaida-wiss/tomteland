@@ -145,19 +145,18 @@ export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skati
   const [practising, setPractising] = useState(false)
   const [buttons] = useStyrning()
   const { me, stage } = skating
-  // #1159: har man kraschat visas bara det, tills man själv åker igen eller spelet är slut. Servern minns det.
-  const out = me ? me.out : skating.fallen
+  // Medan man ligger ner visas bara det. Sedan kommer kameran tillbaka, med samma mått (#1399).
+  const out = me?.out
   const crash = out && (
     <HelaSkarmen inline={paused}>
       <div role="alert" className="skridsko-krasch">
         <span aria-hidden="true">💥</span>
         <p>{KRASCH[out.kind]}</p>
-        <p>Din tid: {seconds(out.ms)}.</p>
-        <p>Du kraschade. Titta på TV:n.</p>
+        <p>Du reser dig strax och åker vidare.</p>
       </div>
     </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !skating.turn && !setup && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !skating.turn && !setup)) return <p role="status">Titta på TV:n.</p>
   const ahead = me?.ahead
   const says = ahead && `I ditt spår: ${ahead.kind === 'drift' ? (ahead.side === 'left' ? '⬅' : '➡') : SYMBOL[ahead.kind]} ${HINDER[ahead.kind][1]}`
   const resting = !!me?.out || me?.ms !== undefined
@@ -172,9 +171,9 @@ export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skati
       {says && !resting && <p role={buttons ? 'status' : undefined} className="skridsko-kamerastatus">{says}</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising || setup) && (
-        <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
+        <div className="skridsko-styr" hidden={resting}>
           <Styrning count={me ? count : undefined} waiting={waiting} keep="hinder" move={me ? send : () => {}} counts={!me} ready={ready} yourTurn={!!me && !setup && stage === 'countdown'} racing={!!me && stage === 'racing'}
-            hidden={resting || paused || (!me && !!crash)} leave={me || setup ? undefined : () => setPractising(false)}
+            hidden={resting || paused} leave={me || setup ? undefined : () => setPractising(false)}
             ahead={ahead && !resting && stage === 'racing' ? { kind: AHEAD[ahead.kind], text: says!, ms: ahead.in } : undefined} />
         </div>
       )}
