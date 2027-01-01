@@ -77,7 +77,7 @@ test('Julcharader för två: tre charader var, poäng efter tiden och hälften t
   await redoRound(tv, phones, 2, 6)
   await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
   // Den som visade får hälften av gissarens poäng (#1397).
-  await expect(phones[0].getByTestId('own-points')).toHaveText(`Du har ${Math.round(first / 2)} poäng`)
+  await expect(phones[0].getByTestId('own-points')).toHaveText(`Du har ${Math.round(Number(first) / 2)} poäng`)
   await expect(phones[1].getByTestId('own-points')).toHaveText(`Du har ${first} poäng`)
   for (const turn of [2, 3, 4, 5, 6]) {
     await expect(tv.getByText(`Omgång ${turn} av 6`)).toBeVisible({ timeout: 15000 })
