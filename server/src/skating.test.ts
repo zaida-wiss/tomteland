@@ -254,7 +254,8 @@ describe('skridskoåkning', () => {
   })
 })
 
-// #1052: alltid 6 omgångar, och alla får åka lika många gånger. Upp till 5 åker samtidigt. Ingen åker ensam.
+// Ägaren 2027-01-01 (#1398): högst två åker samtidigt. Ersätter heat om två till fem (#1052). Minst 6 omgångar, och alla får
+// åka lika många gånger. Går det inte jämnt ut åker en ensam i sista heatet.
 describe('heat', () => {
   const many = (count: number) => Array.from({ length: count }, (_, i) => 'p' + (i + 1))
   const all = (who: string[]) => ({ now, online: who, draw: () => 0 })
@@ -265,7 +266,7 @@ describe('heat', () => {
     const raced: number[][] = []
     while (!game.skating!.finished && raced.length < 40) {
       const tv = view(game, undefined, now).skating!
-      expect(tv).toMatchObject({ round: raced.length + 1, rounds: ROUNDS })
+      expect(tv).toMatchObject({ round: raced.length + 1, rounds: game.skating!.heats.length })
       raced.push(tv.racers.map(r => r.seat))
       now = game.skating!.start + ROUND_LIMIT
       game = play(game, { type: 'timeout' }, all(who))!
@@ -273,18 +274,19 @@ describe('heat', () => {
     return { raced, game }
   }
 
-  it.each(Array.from({ length: 29 }, (_, i) => i + 2))('%i spelare: 6 omgångar och alla åker lika många gånger', count => {
+  it.each(Array.from({ length: 29 }, (_, i) => i + 2))('%i spelare: högst två i taget och alla åker lika många gånger', count => {
     const { raced, game } = race(count)
-    expect(raced).toHaveLength(6)
+    expect(raced.length).toBeGreaterThanOrEqual(ROUNDS)
+    expect(raced.slice(0, -1).every(heat => heat.length === 2)).toBe(true)
+    expect([1, 2]).toContain(raced.at(-1)!.length)
     for (const heat of raced) {
-      expect(heat.length).toBeGreaterThanOrEqual(2)
-      expect(heat.length).toBeLessThanOrEqual(5)
       expect(new Set(heat).size).toBe(heat.length)
     }
     const times = many(count).map((_, i) => raced.filter(heat => heat.includes(i + 1)).length)
     expect(new Set(times).size).toBe(1)
     expect(times[0]).toBeGreaterThanOrEqual(1)
-    if (count <= 5) expect(times[0]).toBe(6)
+    // Två åk var under tolv spelare, annars ett per varv (#1288). Är man få blir det fler, så att det blir sex omgångar.
+    expect(times[0]).toBe(Math.ceil(12 / count))
     // Lika många åk, så att de sammanlagda tiderna går att jämföra. Alla får ett resultat.
     expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(count).fill(ROUND_LIMIT * times[0]!))
   })
@@ -294,7 +296,7 @@ describe('heat', () => {
     let game = start(who)
     expect(view(game, 'p1', now).skating).toMatchObject({ me: { seat: 1 }, turn: 1 })
     expect(view(game, 'p5', now).skating!.me).toBeUndefined()
-    expect(view(game, 'p5', now).skating!.turn).toBe(2)
+    expect(view(game, 'p5', now).skating!.turn).toBe(3)
     now = game.skating!.start
     game = play(game, { type: 'timeout' }, all(who))!
     expect(play(game, { type: 'skate', moves: [{ player: 'p5', move: 'push', at: now }] }, all(who))).toBeUndefined()

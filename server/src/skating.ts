@@ -14,7 +14,9 @@ export const LANES = 4
 /** Var heatets nissar börjar. Den femte delar spår med den första. */
 const START = [1, 2, 0, 3]
 
+/** Minst så många heat. Är man fler än sex blir det fler, eftersom högst två åker samtidigt (#1398). */
 export const ROUNDS = 6
+const HEAT = 2
 /** Banan mäts i tag. */
 export const TRACK = 30
 /** Hindrens platser på banan. Alla åker samma bana. */
@@ -116,13 +118,12 @@ export function restoreSkating(game: Game, draw: Draw = randomInt): Game {
   return { ...game, skating: { ...skating, finished: true, track: drawTrack(draw), skaters: lineUp(Object.keys(skating.skaters)), reach: skating.reach ?? {} } }
 }
 
-// Alltid sex omgångar (#1052). Upp till fem åker alla i alla. Fler delas i sex heat om två till fem, där var och en åker
-// lika många gånger, så få gånger som går, så att heaten blir små. Ingen åker ensam.
+// Högst två åker samtidigt (ägaren 2027-01-01, #1398). Minst sex heat, och alla åker lika många gånger, så få som går.
+// Går det inte jämnt ut åker den sista ensam.
 function schedule(players: string[]): string[][] {
-  if (players.length <= 5) return Array.from({ length: ROUNDS }, () => players)
-  const times = Math.ceil(2 * ROUNDS / players.length)
+  const times = Math.ceil(HEAT * ROUNDS / players.length)
   const queue = Array.from({ length: times }, () => players).flat()
-  return Array.from({ length: ROUNDS }, (_, i) => queue.splice(0, Math.ceil(queue.length / (ROUNDS - i))))
+  return Array.from({ length: Math.ceil(queue.length / HEAT) }, () => queue.splice(0, HEAT))
 }
 
 export function startSkating(game: Game, context: RoundContext): Game | undefined {
@@ -259,7 +260,7 @@ function endRound(game: Game, skating: Skating, context: RoundContext): Game {
     if (skating.skaters[p]!.out) crashed[p] = skating.skaters[p]!.out
     else delete crashed[p]
   }
-  if (skating.round < ROUNDS) {
+  if (skating.round < skating.heats.length) {
     const round = skating.round + 1
     const next = skating.heats[round - 1]!.filter(p => !game.left.includes(p))
     return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, points, crashed, checked: undefined } }
@@ -296,7 +297,7 @@ export function skatingView(game: Game, skating: Skating, player: string | undef
   const mine = player === undefined ? undefined : skating.skaters[player]
   const next = player === undefined ? -1 : skating.heats.findIndex((heat, i) => i >= skating.round - 1 && heat.includes(player))
   return {
-    stage, round: skating.round, rounds: ROUNDS, length: TRACK, glide: GLIDE,
+    stage, round: skating.round, rounds: skating.heats.length, length: TRACK, glide: GLIDE,
     // Spelarens nästa omgång, också den som åker nu.
     ...next >= 0 && { turn: next + 1 },
     remaining: Math.max(0, (stage === 'countdown' ? skating.start : skating.start + ROUND_LIMIT) - at),
