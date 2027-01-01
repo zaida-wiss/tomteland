@@ -158,8 +158,9 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
 
   function lean(to: Side, trouble?: Trouble, full?: boolean) {
-    if (sent.current === `${to} ${trouble ?? ''}`) return
-    sent.current = `${to} ${trouble ?? ''}`
+    const news = `${to} ${trouble ?? ''}${full ? ' full' : ''}`
+    if (sent.current === news) return
+    sent.current = news
     send(to, trouble, full)
   }
   function found(seen: Found, time: number) {
@@ -169,6 +170,9 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
       held.current.stroke = time
       setStrides(n => n + 1)
       lean(seen.stroke, undefined, seen.kind === 'cross')
+    } else if (seen.completed) {
+      held.current.stroke = time
+      lean(seen.completed, undefined, true)
     } else if (time - held.current.stroke >= TAP) {
       // Den som blir stående åt ett håll åker dit, som förut. Ett kort utslag är ingenting.
       lean(seen.side !== 'mid' && time - held.current.since >= STAY ? seen.side : 'mid', seen.trouble)

@@ -4,7 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
-- Skridskoloppet: 2,5 minuter, tomtepengar efter skären och jämnare räkning av skär – [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)
+- Skridskoloppet: 2,5 minuter, tomtepengar efter skären och jämnare räkning av skär (byggt; prova på riktig mobil) – [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)
+- Rita-gissa och Julcharader: olika slutpoäng efter varje omgång, väntar på beslut – [#1397](https://github.com/zaida-wiss/tomteland/issues/1397)
 - Misstankevyn enligt ägarens skiss (i stage) – [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)
 - Ledtrådarna står bara i listan, inte i anteckningarna (byggt) – [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)
 - Ledtrådar som inte är missvisande (i stage) – [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)

@@ -1,6 +1,6 @@
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { timePoints } from './timePoints.js'
+import { racePoints } from './timePoints.js'
 
 // Skridskoloppet (#1107): raka vägen till mål, utan hinder. Mobilen skickar bara åt vilken sida spelaren lutar. Ett byte
 // av sida är ett skär. Servern räknar var nisserna är. Reglerna står i docs/specs/minispel/skridskolopp.md.
@@ -32,7 +32,8 @@ export const PULL = .2
 export const HEAT = 5
 /** Färre spelare än så och var och en åker ensam. */
 export const SOLO_UNDER = 6
-export const ROUND_LIMIT = 60000
+/** Ägaren 2027-01-01 (#1396): 2,5 minuter att nå mål. */
+export const ROUND_LIMIT = 150000
 /** Man har redan ställt upp mobilen och övat före Redo (#1159), så första nedräkningen är lika kort som de andra. */
 export const FIRST_COUNTDOWN = 8000
 export const COUNTDOWN = 8000
@@ -48,7 +49,10 @@ export type Racer = {
   side: Side
   /** Sedan när man lutar åt `side`. */
   held: number
-  stride?: { side: 'left' | 'right', at: number }
+  /** `fast`: skäret gav fart. `full`: det gav dubbel fart. */
+  stride?: { side: 'left' | 'right', at: number, fast?: true, full?: true }
+  /** Skären som gav fart. Ett diagonalt räknas som två (#1396). */
+  strides?: number
   /** Senaste skäret som gav fart. */
   counted?: number
   trouble?: Trouble
@@ -56,7 +60,7 @@ export type Racer = {
   ms?: number
   out?: { ms: number }
 }
-type Run = { pos: number, ms?: number, out?: true, outMs?: number }
+type Run = { pos: number, strides?: number, ms?: number, out?: true, outMs?: number }
 export type Race = {
   round: number
   /** Vilka som åker i varje heat. Alla åker en gång. */
@@ -109,15 +113,21 @@ function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble, full
   if (rel < 0) return
   let racer = glide(from, rel)
   if (done(racer)) return racer === from ? undefined : racer
+  // Den andra lemmen syntes strax efter den första (#1396): samma skär får sin andra hälft, en gång.
+  if (full && side === racer.stride?.side && racer.stride.fast && !racer.stride.full) {
+    return { ...racer, side, held: side === racer.side ? racer.held : racer.since, trouble, v: racer.v + STRIDE * 1000 / TAU,
+      counted: racer.since, strides: (racer.strides ?? 0) + 1, stride: { ...racer.stride, full: true } }
+  }
   if (side === racer.side) return trouble === racer.trouble ? undefined : { ...racer, trouble }
   racer = { ...racer, side, held: racer.since, trouble }
   if (side === 'mid' || side === racer.stride?.side) return racer
   const at = racer.since
   // För tätt efter förra bytet räknas inte, och då börjar väntan om: skakningar ger ingen fart alls.
-  if (at - (racer.stride?.at ?? -MIN_GAP) >= MIN_GAP) {
-    racer = { ...racer, v: racer.v + STRIDE * (full ? 2 : 1) * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
+  const fast = at - (racer.stride?.at ?? -MIN_GAP) >= MIN_GAP
+  if (fast) {
+    racer = { ...racer, strides: (racer.strides ?? 0) + (full ? 2 : 1), v: racer.v + STRIDE * (full ? 2 : 1) * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
   }
-  return { ...racer, stride: { side, at } }
+  return { ...racer, stride: { side, at, ...fast && { fast }, ...fast && full && { full } } }
 }
 
 const settled = (racers: Racer[]) => Math.max(0, ...racers.flatMap(r => r.out ? [r.out.ms + LINGER] : []))
@@ -200,17 +210,17 @@ export function syncRace(game: Game, context: RoundContext): Game {
 
 function endHeat(game: Game, race: Race, context: RoundContext): Game {
   const runs = { ...race.runs }
-  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const, outMs: r.out.ms } }
+  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, strides: r.strides ?? 0, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const, outMs: r.out.ms } }
   if (race.round < race.heats.length) {
     const round = race.round + 1
     const next = race.heats[round - 1]!.filter(p => !game.left.includes(p))
     return { ...game, race: { ...race, round, start: context.now + COUNTDOWN, running: undefined, checked: undefined, tip: undefined, racers: lineUp(next), runs } }
   }
-  // I mål efter tid, sedan de som var kvar på banan, sist de som åkte ut. Poängen går på tiden (#1218), och bara den som kom i mål får några.
+  // I mål efter tid, sedan de som var kvar på banan, sist de som åkte ut. Skären ger poäng till alla, och tiden till den som kom i mål (#1396).
   const players = race.heats.flat().filter(p => !game.left.includes(p) && runs[p])
   const group = (run: Run) => run.ms !== undefined ? 0 : run.out ? 2 : 1
   const order = [...players].sort((a, b) => group(runs[a]!) - group(runs[b]!) || (runs[a]!.ms ?? 0) - (runs[b]!.ms ?? 0) || runs[b]!.pos - runs[a]!.pos)
-  const results = order.map((player, i) => ({ player, place: i + 1, ...runs[player]!.ms !== undefined && { ms: runs[player]!.ms }, amount: runs[player]!.ms === undefined ? 0 : timePoints(runs[player]!.ms!, ROUND_LIMIT) }))
+  const results = order.map((player, i) => ({ player, place: i + 1, ...runs[player]!.ms !== undefined && { ms: runs[player]!.ms }, amount: racePoints(runs[player]!.strides ?? 0, runs[player]!.ms, ROUND_LIMIT) }))
   const coins = { ...game.coins }
   for (const { player, amount } of results) if (amount) coins[player] = (coins[player] ?? 0) + amount
   return { ...game, coins, race: { ...race, runs, finished: true, results } }
