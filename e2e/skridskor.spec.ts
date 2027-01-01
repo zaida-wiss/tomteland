@@ -69,10 +69,10 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   expect(await violations(tv)).toEqual([])
   await setupRound(tv, phones.slice(0, 9))
 
-  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
-  // #1052: tio spelare delas i sex heat, ett per omgång. De som väntar får veta sin tur och kan öva.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 6')
-  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 2')
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(2)
+  // #1398: högst två åker samtidigt, så tio spelare som åker två gånger var ger tio heat. De som väntar får veta sin tur och kan öva.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 10')
+  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 3')
   await expect(phones[4]!.locator('video:not(.awake)')).toHaveCount(0)
   // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Inget passerar förbi för den som vill ha mindre rörelse.
   const bana = tv.locator('.skridsko-bana')
@@ -155,8 +155,8 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await tv.screenshot({ path: process.env.BILDER + '/tv-krasch.png' })
   }
   // #1159: nästa heat börjar utan ny uppställning. Beskedet står kvar hos den som kraschade.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6', { timeout: 45000 })
-  await expect(phones[4]!.getByText('Din tur!')).toBeVisible()
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 10', { timeout: 45000 })
+  await expect(phones[2]!.getByText('Din tur!')).toBeVisible()
   await expect(besked).toBeVisible()
 
   tv.once('dialog', dialog => void dialog.accept())

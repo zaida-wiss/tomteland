@@ -137,7 +137,7 @@ Tolkningar, ej bekräftade:
 | [Sorteringskampen](sorteringskampen.md) | till Stopp | 6 min | var sjätte sekund |
 | [Ballongtävlingen](ballongtavling.md) | till Stopp | 6 min | var sjätte sekund |
 | [Skridskoåkningen](skridskoakning.md) | till mål, per omgång | 1 min | varje sekund |
-| [Skridskoloppet](skridskolopp.md) | till mål | 1 min | varje sekund |
+| [Skridskoloppet](skridskolopp.md) | till mål | 2,5 min | [egen regel med skären](skridskolopp.md#tid-och-tomtepengar-ägaren-2027-01-01-1396) |
 
 Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden. Tiden räknas i hela steg, och paus räknas inte.
 
@@ -147,7 +147,8 @@ Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till
 | Minispel | Så räknas det |
 |---|---|
 | Julcharader, Rita-gissa | Poäng efter tiden, snittet av de charader eller teckningar man kunde gissa. Den som har visat eller ritat får lika mycket som bästa gissaren |
-| Sorteringskampen, Ballongtävlingen, Skridskoloppet | Poäng efter tiden |
+| Sorteringskampen, Ballongtävlingen | Poäng efter tiden |
+| Skridskoloppet | 1 per skär, 2 per diagonalt, högst 40. Den som når mål får 40 till 0 till efter tiden |
 | Skridskoåkningen | Poäng efter tiden, snittet av de omgångar man åkte |
 | Gissa tiden | Efter hur nära två minuter: 80 på sekunden, 20 vid en minuts fel eller mer. Sent stopp ger 0. Omspelet avgör bara vem som vinner |
 | Bokstavsgröten | 4 poäng per löst ord eller mening, 5 för barn, högst 80 |
@@ -166,7 +167,7 @@ Alla som är med får göra spelets moment (visa, rita, hålla, åka, sortera el
 | Julcharader, Rita-gissa | Så många turer att största laget hinner, minst sex | Dubbelt så många turer |
 | Säker på det? | Sex lag, en tur var (lagen gör utmaningen tillsammans) | Två turer var, minst sex |
 | Gissa tiden, Sorteringskampen, Ballongtävlingen, Skridskoloppet | Alla är med | Spelet en gång till, poängen läggs ihop |
-| Skridskoåkningen | Sex omgångar, alla åker | Spelet en gång till från 12 spelare |
+| Skridskoåkningen | Två i taget, minst sex omgångar, alla åker | Spelet en gång till från 12 spelare |
 | Paketet | Fler omgångar än tre bara om någon ansluten aldrig har hållit paketet | Undantaget |
 | Would you rather, Reaktionsfoto, Bokstavsgröten | Alla samtidigt | Egna omgångar, inget ändrat |
 

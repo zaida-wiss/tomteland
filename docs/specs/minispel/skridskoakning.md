@@ -68,12 +68,12 @@ Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka run
 ## Heat (ägaren 2026-12-28, #1052)
 Ägaren: skridskoåkningen ska ha 6 omgångar, och alla spelare måste få åka.
 
-- Alltid 6 omgångar, och en omgång är ett heat.
-- 2–5 spelare: alla åker i alla 6 omgångar.
-- 6–30 spelare: 6 heat om 2–5. Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra. Ingen åker ensam.
+- Högst två åker samtidigt (ägaren 2027-01-01, [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)). Ersätter heat om två till fem.
+- En omgång är ett heat. Det blir minst sex, och fler när det behövs.
+- Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra.
 - Den som väntar ser på mobilen vilken omgång den åker i, och kan [öva](#öva-medan-man-väntar-ägaren-2026-12-28-1071). Den som har åkt klart tittar på TV:n.
 
-Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir små: två åk för 6–11 spelare, ett för 12–30.
+Tolkning, inte bekräftad: så få åk per spelare som går. Sex åk för 2 spelare, fyra för 3, tre för 4–5, två för 6–11 och ett för 12–30. Går det inte jämnt ut åker den sista ensam. Med 30 spelare blir det 15 heat.
 
 ## Öva medan man väntar (ägaren 2026-12-28, #1071)
 Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”.

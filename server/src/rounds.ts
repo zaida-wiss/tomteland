@@ -2,7 +2,6 @@
 // uppsatt, men ingen klocka går: tiderna flyttas fram med väntan när den släpps.
 import type { Game, RoundContext } from './engine.js'
 import { ROUNDS as PARCEL_ROUNDS } from './parcel.js'
-import { ROUNDS as SKATING_ROUNDS } from './skating.js'
 import { sortingView } from './sorting.js'
 
 /** `at` är när väntan började. */
@@ -15,7 +14,7 @@ const DRAWING_ROUNDS = 6
 function roundOf(game: Game): { key: string, round: number, rounds: number } | undefined {
   const step = (key: string, round: number, rounds: number) => ({ key, round, rounds })
   const { series, minigame, bet, sorting, parcel, skating, race, drawingMatch: match } = game
-  if (skating) return skating.finished ? undefined : step('skating', skating.round, SKATING_ROUNDS)
+  if (skating) return skating.finished ? undefined : step('skating', skating.round, skating.heats.length)
   if (race) return race.finished ? undefined : step('race', race.round, race.heats.length)
   if (parcel) return parcel.stage === 'done' ? undefined : step('parcel', parcel.round, Math.max(PARCEL_ROUNDS, parcel.round))
   if (bet) return bet.finished ? undefined : step('bet', (bet.shown?.length ?? 0) + 1, (bet.shown?.length ?? 0) + bet.queue.length)

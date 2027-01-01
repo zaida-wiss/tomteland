@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_POINTS, average, accuracyPoints, challengeReward, parcelPoints, timePoints, votePoints, wordPoints, WYR_POINTS } from './timePoints.js'
+import { MAX_POINTS, average, accuracyPoints, challengeReward, parcelPoints, racePoints, timePoints, votePoints, wordPoints, WYR_POINTS } from './timePoints.js'
 
 // Ägaren 2026-12-30 (#1241, #1242): alla minispel ger poäng efter hur rätt eller snabb man är, och ungefär lika många.
 // Testgräns: poängreglerna i timePoints.ts. Att spelen använder dem testas i spelens egna tester.
@@ -13,7 +13,8 @@ const GAMES: Record<string, { best: number, typical: number }> = {
   'rita-gissa': { best: average(5 * timePoints(0, 120000), 5), typical: average(4 * timePoints(30000, 120000), 5) },
   sorteringskampen: { best: timePoints(0, 360000), typical: timePoints(150000, 360000) },
   ballongtavling: { best: timePoints(0, 360000), typical: timePoints(120000, 360000) },
-  skridskolopp: { best: timePoints(0, 60000), typical: timePoints(30000, 60000) },
+  // Skären ger upp till 40 och tiden upp till 40 (#1396). Snabbast möjliga är 20 diagonala skär på ungefär 10 sekunder.
+  skridskolopp: { best: racePoints(40, 10000, 150000), typical: racePoints(40, 45000, 150000) },
   skridskor: { best: average(6 * timePoints(0, 60000), 6), typical: average(5 * timePoints(30000, 60000), 6) },
   'gissa-tiden': { best: accuracyPoints(0), typical: accuracyPoints(20000) },
   bokstavsgroten: { best: wordPoints(40, false), typical: wordPoints(12, false) },

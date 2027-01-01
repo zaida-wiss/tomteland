@@ -120,8 +120,9 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   if (shots) await tv.screenshot({ path: shots + '/tv-akning.png' })
   await skating
 
-  // Den som aldrig gungar håller heatet öppet till tidsgränsen. I det andra heatet lutar alla kvar och åker ut.
+  // Tidsgränsen är 2,5 minuter (#1396), så de som står still åker ut i stället för att vänta in den. I det andra heatet lutar alla kvar och åker ut.
   // Nästa heat börjar utan ny uppställning.
+  for (const socket of sockets) socket.emit('lean', 'left')
   await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 60000 })
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 20000 })
   for (const socket of sockets) socket.emit('lean', 'left')
