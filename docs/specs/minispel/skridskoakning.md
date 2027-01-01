@@ -19,8 +19,8 @@ Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i
 Det enklaste är valt. Ändra det ägaren vill.
 
 - Antalet omgångar och vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
-- En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
-- Varje omgång man kommer i mål ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 till 20 över omgångens minut. Den som kraschar eller inte hinner får 0 för omgången. Flest poäng sammanlagt vinner, vid lika den med kortast sammanlagd tid och sedan den som kom längst. Poängen är tomtepengarna, utan pott (ägaren 2026-12-30, #1218).
+- En omgång slutar när alla anslutna är i mål, senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
+- Varje omgång man kommer i mål ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 till 20 över omgångens minut. Den som inte hinner får 0 för omgången. Flest poäng sammanlagt vinner, vid lika den med kortast sammanlagd tid och sedan den som kom längst. Poängen är tomtepengarna, utan pott (ägaren 2026-12-30, #1218).
 - [Övning före Redo](#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje omgång.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
@@ -58,12 +58,12 @@ Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som h
 - Klädlinan och granbågen står på höga stolpar (ägaren 2026-12-28, #1159: ”nu tror man att man ska hoppa”, ”samma med granslingorna”): linan och slingan hänger i huvud- till axelhöjd på åkaren, med fri glipa under.
 - Klädlina och granbåge: ducka. Isvak: hoppa. Snödriva: går bara att åka runt, genom att byta spår. Bredvid snödrivan finns alltid ett spår att byta till.
 - Pilen i snödrivans spår är bara ett tips. Man kraschar bara om man åker in i något.
-- Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
+- Krasch: nissen ligger ner i tre sekunder, reser sig och åker vidare från samma plats (ägaren 2027-01-01, [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)). Klockan går. Det som görs medan man ligger ner räknas inte. Också den som kraschar i alla fyra hindren når mål, på ungefär 47 sekunder. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen), ingen textruta. Mobilen säger stort vad man åkte in i och ”Du reser dig strax och åker vidare.” Sedan kommer kameran tillbaka, med samma mått.
 - Se [gott om tid](#gott-om-tid-ägaren-2026-12-28-1159) för när en rörelse räknas.
 - Hopp, duckning, spårbyte och skjuts syns på nissen. Med mindre rörelse visas fallet som stillbild utan animationer.
 - Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan. Fötterna står på isen, med en liten skugga under och namnet nedanför, utom i hopp (#1207). Baksidesbilden slutar därför vid fötterna, utan genomskinlig marginal under.
 
-Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Tidsgränsen 60 sekunder ges den som kraschat, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
+Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Den som inte hinner i mål får tidsgränsen, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
 
 ## Heat (ägaren 2026-12-28, #1052)
 Ägaren: alla spelare måste få åka.

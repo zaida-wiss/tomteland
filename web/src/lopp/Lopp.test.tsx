@@ -38,16 +38,17 @@ describe('skridskoloppet på TV:n', () => {
 
   it('bilden följer den sista som är kvar i loppet', () => {
     expect(tv([racer(1, { pos: 5 }), racer(2, { pos: 90 })])).toContain('data-follow="5"')
-    // Den som har åkt ut eller kommit i mål följs inte längre.
-    expect(tv([racer(1, { pos: 5, x: -1, out: { ms: 4000 } }), racer(2, { pos: 70 })])).toContain('data-follow="70"')
+    // Den som ligger i drivan åker snart vidare (#1399) och följs därför. Den som är i mål följs inte längre.
+    expect(tv([racer(1, { pos: 5, x: -1, out: { ms: 4000 } }), racer(2, { pos: 70 })])).toContain('data-follow="5"')
+    expect(tv([racer(1, { pos: 100, ms: 4000 }), racer(2, { pos: 70 })])).toContain('data-follow="70"')
   })
 
-  it('driften syns mot snödrivan, och den som åker ut står kvar där med tiden', () => {
+  it('driften syns mot snödrivan, och den som åker i drivan ligger där en stund', () => {
     const html = tv([racer(1, { x: -.8 }), racer(2, { x: 1, out: { ms: 4200 } })])
     expect(at(html, 1).left).toBeLessThan(20)
     expect(at(html, 2).left).toBeGreaterThan(90)
     expect(html).toContain('snosprut.webp')
-    expect(html).toContain('4,2 s')
+    expect(html).toContain('<strong>💥</strong>')
   })
 
   // #1190: samma sidosaker som på hinderbanan, styrda av den sista kvar.

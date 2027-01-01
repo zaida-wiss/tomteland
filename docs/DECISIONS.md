@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2027-01-01 – Man reser sig efter tre sekunder i skridskospelen (ägaren, [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)). Byggt
+Ägaren: ”Det är ingen som klarat något skridskospel än” och ”Ja man ska få resa sig efter 3 sekunder”. Den som kraschar eller åker i snödrivan ligger ner i tre sekunder och åker sedan vidare från samma plats. Klockan går hela tiden. Ersätter att man åker ut vid en krasch (#1077) och i snödrivan (#1107), och att beskedet på mobilen står kvar (#1159). Står i [skridskoåkningen](specs/minispel/skridskoakning.md) och [loppet](specs/minispel/skridskolopp.md).
+
 ## 2027-01-01 – Skridskoåkningen med hinder: högst två samtidigt (ägaren, [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)). Byggt
 Ägaren: ”Det andra skridskospelet med hinder får vara max 2 spelare samtidigt”. Ersätter heat om två till fem (#1052). Ägaren samma dag: ”Minst 2 åk, fler när man är många”. Ersätter sex omgångar för hinderbanan (#1011, #1052). Tolkningarna står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
 

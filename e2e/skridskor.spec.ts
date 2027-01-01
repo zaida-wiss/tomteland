@@ -138,13 +138,12 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-akning.png' })
   }
 
-  // Ingen gör något mer: alla åker in i något, klockan stannar, mobilen säger vad som hände och nästa heat börjar.
+  // Ingen gör något mer: alla åker in i något, mobilen säger vad som hände, och efter tre sekunder åker man vidare.
   await expect(lane(1)).toHaveAttribute('data-out', /^(line|branch|hole|drift)$/, { timeout: 20000 })
-  await expect(lane(1)).toContainText('💥 ')
+  await expect(lane(1)).toContainText('💥')
   const besked = phones[0]!.getByRole('alert')
   await expect(besked).toContainText(/Du (åkte in i|plumsade i|hamnade i)/)
-  await expect(besked).toContainText(/Din tid: \d+,\d s\./)
-  await expect(besked).toContainText('Du kraschade. Titta på TV:n.')
+  await expect(besked).toContainText('Du reser dig strax och åker vidare.')
   // #1159: bara beskedet, ingen kamera och inga knappar att styra med.
   await expect(phones[0]!.locator('.akar-full:not(.akar-ensam)')).toBeHidden()
   await expect(phones[0]!.getByRole('button', { name: 'Vänster', exact: true })).toHaveCount(0)
@@ -154,10 +153,13 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-krasch.png' })
     await tv.screenshot({ path: process.env.BILDER + '/tv-krasch.png' })
   }
-  // #1159: nästa heat börjar utan ny uppställning. Beskedet står kvar hos den som kraschade.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 10', { timeout: 45000 })
+  // #1399: nissen reser sig, och knapparna att styra med kommer tillbaka.
+  await expect(besked).toHaveCount(0)
+  await expect(lane(1)).not.toHaveAttribute('data-out')
+  await expect(phones[0]!.getByRole('button', { name: 'Vänster', exact: true })).toBeVisible()
+  // #1159: nästa heat börjar utan ny uppställning, när alla har nått mål trots krascherna.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 10', { timeout: 60000 })
   await expect(phones[2]!.getByText('Din tur!')).toBeVisible()
-  await expect(besked).toBeVisible()
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()

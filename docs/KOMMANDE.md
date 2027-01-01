@@ -5,7 +5,8 @@
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
 - Skridskoloppet: 2,5 minuter, tomtepengar efter skären och jämnare räkning av skär (byggt; prova på riktig mobil) – [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)
-- Ingen har klarat något av skridskospelen: väntar på beslut om att resa sig efter en krasch – [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)
+- Skridskokameran: en ruta från knän till bröst i stället för streck – [#1401](https://github.com/zaida-wiss/tomteland/issues/1401)
+- Ingen har klarat något av skridskospelen: man reser sig efter 3 sekunder (byggt; prova på riktig mobil) – [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)
 - Skridskoåkningen med hinder: högst två åker samtidigt (byggt) – [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)
 - Alla minispel summerar rundorna med rättvis spridning. Rita-gissa och Julcharader: olika slutpoäng efter varje omgång, väntar på beslut – [#1397](https://github.com/zaida-wiss/tomteland/issues/1397)
 - Misstankevyn enligt ägarens skiss (i stage) – [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)

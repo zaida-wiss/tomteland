@@ -75,10 +75,10 @@ describe('spår och krascher', () => {
     expect(Math.abs(vansterkant(html, 1) - vansterkant(html, 2))).toBeGreaterThanOrEqual((bredd(html, 1) + bredd(html, 2)) / 2)
   })
 
-  it.each(['line', 'branch', 'hole', 'drift'] as const)('visar kraschen (%s) och den stoppade tiden vid namnet, utan textruta', kind => {
+  it.each(['line', 'branch', 'hole', 'drift'] as const)('visar kraschen (%s) vid namnet, utan textruta', kind => {
     const html = banan({ racers: [{ seat: 1, pos: 6, lane: 1, stop: 6, out: { kind, ms: 6000 } }] })
     expect(html).toContain(`data-out="${kind}"`)
-    expect(html).toContain('💥 6,0 s')
+    expect(html).toContain('<strong>💥</strong>')
     expect(html).not.toMatch(/Du |role="alert"/)
   })
 
@@ -88,12 +88,11 @@ describe('spår och krascher', () => {
 
   it.each([
     ['line', 'Du åkte in i klädlinan.'], ['branch', 'Du åkte in i granbågen.'], ['hole', 'Du plumsade i isvaken.'], ['drift', 'Du hamnade i snödrivan.']
-  ] as const)('säger i mobilen vad man åkte in i (%s) och vilken tid man fick', (kind, text) => {
+  ] as const)('säger i mobilen vad man åkte in i (%s) och att man snart åker vidare', (kind, text) => {
     const html = renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={{ ...base, me: { seat: 1, pos: 6, lane: 1, stop: 6, out: { kind, ms: 14000 } } }} />)
     expect(html).toMatch(/role="alert"/)
     expect(html).toContain(text)
-    expect(html).toContain('Din tid: 14,0 s.')
-    expect(html).toContain('Du kraschade. Titta på TV:n.')
+    expect(html).toContain('Du reser dig strax och åker vidare.')
     expect(html).toContain('💥')
   })
 

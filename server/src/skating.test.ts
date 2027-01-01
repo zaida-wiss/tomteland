@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, view, type Command, type Game } from './engine.js'
 import { play } from './testPlay.js'
-import { clears, COUNTDOWN, EARLY, FIRST_COUNTDOWN, GLIDE, GRACE, WARN, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, skatingCloses, TRACK, type Obstacle } from './skating.js'
+import { clears, COUNTDOWN, EARLY, FIRST_COUNTDOWN, GLIDE, GRACE, WARN, LANES, PUSH_GAP, RISE, ROUND_LIMIT, skatingCloses, TRACK, type Obstacle } from './skating.js'
 
 // Skridskoåkningen (#1016, #1077). Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b']
@@ -122,6 +122,7 @@ describe('skridskoåkning', () => {
     const at = game.skating!.track[0]!.at * GLIDE
     game = until(game, at + GRACE)
     expect(mine(game).out).toEqual({ kind: 'drift', ms: at })
+    // Den som ligger ner kan inte göra något förrän den har rest sig.
     expect(play(game, { type: 'skate', moves: [{ player: 'a', move: 'right', at: now }] }, context())).toBeUndefined()
   })
 
@@ -182,23 +183,34 @@ describe('skridskoåkning', () => {
     expect(view(game, undefined, now).skating!.racers[0]).toMatchObject({ lane: 0, act: { move: 'left', at: 1000 } })
   })
 
-  it('är alla ute slutar omgången efter en kort stund, så att fallet hinner synas', () => {
+  // Ägaren 2027-01-01 (#1399): ”Ja man ska få resa sig efter 3 sekunder”. Ersätter att man är ute efter en krasch (#1077).
+  it('den som kraschar reser sig efter tre sekunder och åker vidare från samma plats', () => {
+    expect(RISE).toBe(3000)
     let game = go(start())
-    const crash = 6 * GLIDE
-    game = until(game, crash + GRACE)
-    expect(game.skating!.round).toBe(1)
-    game = until(game, crash + LINGER)
-    expect(game.skating).toMatchObject({ round: 2 })
+    const fell = 6 * GLIDE + GRACE
+    game = until(game, fell)
+    expect(mine(game)).toMatchObject({ pos: 6, out: { ms: 6 * GLIDE } })
+    expect(mine(game).ahead).toBeUndefined()
+    game = until(game, fell + RISE - 1)
+    expect(mine(game).out).toBeDefined()
+    game = until(game, fell + RISE)
+    expect(mine(game).out).toBeUndefined()
+    // Hindret är passerat, och nästa kommer i god tid.
+    expect(mine(game)).toMatchObject({ pos: 6, stop: 12, ahead: { in: 6 * GLIDE } })
+    game = until(game, fell + RISE + 1000)
+    expect(mine(game).pos).toBe(7)
+  })
+
+  it('den som kraschar i varje hinder kommer ändå i mål, bara senare', () => {
+    const game = race(go(start()), { a: {}, b: { rows: 0 } })
+    expect(game.skating!.round).toBe(2)
+    const late = 4 * (GRACE + RISE)
+    expect(game.skating!.totals).toEqual({ a: TRACK * GLIDE, b: TRACK * GLIDE + late })
+    expect(TRACK * GLIDE + late).toBeLessThan(ROUND_LIMIT)
     expect(view(game, undefined, now).skating).toMatchObject({ stage: 'countdown', remaining: COUNTDOWN })
   })
 
-  it('den ena kraschar och den andra åker vidare i mål', () => {
-    const game = race(go(start()), { a: {}, b: { rows: 0 } })
-    expect(game.skating!.round).toBe(2)
-    expect(game.skating!.totals).toEqual({ a: TRACK * GLIDE, b: ROUND_LIMIT })
-  })
-
-  // #1218: poäng efter tiden i varje omgång. En minut ger 80 till 20, och den som kraschar får 0.
+  // #1218: poäng efter tiden i varje omgång. En minut ger 80 till 20, och en krasch kostar bara tid (#1399).
   // Ägaren 2027-01-01: ”Minst 2 åk, fler när man är många”. Ersätter sex omgångar (#1052).
   it('två spelare åker två omgångar, sedan vinner den med flest poäng på tid', () => {
     let game = start()
@@ -209,25 +221,29 @@ describe('skridskoåkning', () => {
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
     // 100 att börja med i Bara minispel (#1021). Två åk på 30 sekunder ger i snitt 50 poäng (#1242).
-    expect(game.coins).toEqual({ a: 150, b: 100 })
+    // Tre krascher kostar drygt tolv sekunder: 42,6 sekunder ger 38.
+    expect(game.coins).toEqual({ a: 150, b: 138 })
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 
-  it('bland dem som kraschat går den som kom längst före', () => {
+  it('bland dem som kraschat går den med färre krascher före', () => {
     let game = start()
     for (let round = 1; round <= 2; round++) game = race(go(game), { a: { rows: 0 }, b: { rows: 1 } })
     expect(view(game, undefined, now).skating!.results!.map(r => r.seat)).toEqual([2, 1])
   })
 
   it('en frånkopplad väntas inte in', () => {
-    let game = choose(go(start()), 'a', 'drift')
-    for (let i = 0; i < 6; i++) { now += PUSH_GAP; game = skate(game, 'a', 'push') }
-    // Den frånkopplade duckar undan sitt första hinder och är alltså inte klar när omgången ska sluta. Skjutsen
-    // stannar tre tag före hindret (#1159), så fallet och eftersläpet kommer senare än förr.
-    now = game.skating!.start + 4000
-    game = skate(game, 'b', 'duck')
-    game = until(game, 6800, ['a'])
+    let game = go(start())
+    for (let t = 250; game.skating!.skaters.a!.ms === undefined; t += 250) {
+      game = until(game, t, ['a'])
+      if (game.skating!.round > 1) break
+      const { ahead } = mine(game)
+      game = ahead && ahead.in <= 750 ? skate(game, 'a', right(ahead)) : skate(game, 'a', 'push')
+    }
+    // Den andra har inte hunnit i mål när omgången slutar.
+    game = until(game, now - game.skating!.start + 5000, ['a'])
     expect(game.skating!.round).toBe(2)
+    expect(game.skating!.totals.b).toBe(ROUND_LIMIT)
   })
 
   it('ett nätavbrott pausar: klockan, nissen och rörelserna stannar', () => {
@@ -289,7 +305,7 @@ describe('heat', () => {
     expect(times[0]).toBeGreaterThanOrEqual(1)
     expect(times[0]).toBe(count < 12 ? 2 : 1)
     // Lika många åk, så att de sammanlagda tiderna går att jämföra. Alla får ett resultat.
-    expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(count).fill(ROUND_LIMIT * times[0]!))
+    expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(count).fill((TRACK * GLIDE + 4 * (GRACE + RISE)) * times[0]!))
   })
 
   it('den som väntar får veta sin omgång och kan inte flytta sig', () => {
@@ -343,14 +359,14 @@ describe('diagonala skär', () => {
 })
 
 describe('den som har kraschat', () => {
-  it('får veta vad som hände tills man själv åker igen eller spelet är slut, också nästa omgång', () => {
-    let game = go(start(Array.from({ length: 6 }, (_, i) => 'p' + (i + 1))))
-    const rider = game.skating!.heats[0]![0]!
+  it('kan inte röra sig medan den ligger ner, och beskedet följer inte med till nästa omgång', () => {
+    let game = until(go(start()), 6 * GLIDE + GRACE + 1000)
+    const { pos, lane } = mine(game)
+    for (const move of ['push', 'left', 'right', 'jump'] as const) game = skate(game, 'a', move)
+    expect(mine(game)).toMatchObject({ pos, lane, out: { ms: 6 * GLIDE } })
     game = until(game, ROUND_LIMIT)
     expect(game.skating!.round).toBe(2)
-    const now2 = view(game, rider, now).skating!
-    if (!game.skating!.heats[1]!.includes(rider)) expect(now2.fallen).toMatchObject({ kind: expect.any(String), ms: expect.any(Number) })
-    else expect(now2.fallen).toBeUndefined()
+    expect(mine(game).out).toBeUndefined()
   })
 })
 

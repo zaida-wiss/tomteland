@@ -81,6 +81,8 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
     await phones[0]!.screenshot({ path: shots + '/mobil-aker.png' })
     await tv.screenshot({ path: shots + '/tv-aker.png' })
   }
+  // #1399: hela vägen i mål med bara kameran.
+  await expect(phones[0]!.getByText('I mål!')).toBeVisible({ timeout: 90000 })
   // Heat 2: inget test igen, bara turen och nedräkningen.
   await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 70000 })
   await expect(phones[1]!.getByText('Din tur!')).toBeVisible()
