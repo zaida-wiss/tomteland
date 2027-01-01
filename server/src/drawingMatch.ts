@@ -1,4 +1,4 @@
-import { average } from './timePoints.js'
+import { sharedPoints } from './timePoints.js'
 import { randomInt } from 'node:crypto'
 import { startTurn, type Turn } from './drawing.js'
 
@@ -112,19 +112,21 @@ export function replaceDrawer(match: Match, team: number, used: string[], left: 
 
 /** Nästa omgång, eller så är spelet slut. */
 export function advanceMatch(match: Match, turns: Turn[], used: string[], left: string[], context: Context): MatchState {
-  return roundFrom(match, match.round + 1, used, left, context) ?? { match: endMatch(match, left), turns, used }
+  return roundFrom(match, match.round + 1, used, left, context) ?? { match: endMatch(match, left, turns), turns, used }
 }
 
-/** Poängen blir tomtepengar. Den som har ritat får lika mycket som den som gissat bäst. Den som har lämnat får inget. */
-export function endMatch(match: Match, left: string[]): Match {
+/** Poängen från alla omgångar blir tomtepengar (#1397). Den som har lämnat får inget. */
+export function endMatch(match: Match, left: string[], turns: Turn[] = []): Match {
   const stays = match.teams.flat().filter(p => !left.includes(p))
-  // Snittet av de teckningar man kunde gissa, så att antalet turer inte ger fler poäng (#1242).
+  // Delat på de teckningar man hade chansen i, så att antalet turer inte ger fler poäng (#1242).
   const score = (player: string) => {
     const team = match.teams.find(members => members.includes(player))!
-    return average(match.points[player] ?? 0, match.drawn.filter(drawer => team.includes(drawer) && drawer !== player).length)
+    // En teckning som avbröts för att de andra lämnade räknas inte för den som ritade.
+    const broken = turns.some(turn => turn.drawer === player && !turn.correct.length && team.every(p => p === player || left.includes(p)))
+    const drawn = match.drawn.filter(drawer => drawer === player).length - (broken ? 1 : 0)
+    return sharedPoints(match.points[player] ?? 0, match.drawn.filter(drawer => team.includes(drawer) && drawer !== player).length, drawn)
   }
-  const top = Math.max(0, ...stays.map(score))
-  return { ...match, result: { payouts: Object.fromEntries(stays.map(p => [p, match.drawn.includes(p) ? top : score(p)])) } }
+  return { ...match, result: { payouts: Object.fromEntries(stays.map(p => [p, score(p)])) } }
 }
 
 /** Vad en spelare får veta. Spelare anges med plats från 1 och lag med nummer från 0. */

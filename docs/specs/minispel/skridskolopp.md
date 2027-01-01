@@ -14,6 +14,15 @@ I Bara minispel spelas det en gång till så att alla får köra två gånger ([
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
 
+## Tid och tomtepengar (ägaren 2027-01-01, #1396)
+Byggt. Ersätter 60 sekunder, 80 till 20 efter tiden och 0 för den som inte når mål.
+
+- Varje spelare har upp till 2,5 minuter på sig. Heatet slutar tidigare när alla är i mål.
+- Varje skär som ger fart ger 1 tomtepeng och ett diagonalt ger 2, högst 40. Det gäller också den som inte når mål.
+- Den som når mål får dessutom 40 till 0 efter tiden. Ett lopp ger alltså högst 80, som andra minispel.
+- Den som åker i snödrivan ligger där i tre sekunder, reser sig mitt på banan och åker vidare (ägaren 2027-01-01, [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)). Klockan går. Ersätter att man åker ut. Att man reser sig mitt på banan är en tolkning.
+- Olika tempo är kvar: hand och ben tillsammans ger dubbel fart. Kommer handen före benet får skäret sin andra hälft när benet syns, en gång per skär, så att samma rörelse alltid ger samma fart.
+
 ## Flera bredvid varandra (ägaren 2026-12-30, #1284)
 ”Och där ska man också kunna åka flera bredvid varandra om man är många.” Tolkning, ej bekräftad: heaten nedan uppfyller det. Från sex spelare åker högst fem åt gången bredvid varandra, och alla i heatet syns på TV:n. Under sex åker man en i taget.
 
@@ -31,7 +40,7 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Redo går att trycka på först när rörelsestegen lyst grönt. Sedan får man öva i upp till 30 sekunder.
 - Rörelsestegen är obligatoriska före spelarens första rond (se [hinderbanan](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159)). Bara mitten (6 sekunder) och armarna (8 sekunder) går vidare av sig själva.
 - Kameran har hela skärmen, med en instruktion i taget. ♿ och ✕ (avsluta övningen) ligger diskret i nederkanten.
-- Har man åkt i drivan visar mobilen bara det, tills loppet är slut.
+- Har man åkt i drivan visar mobilen bara det, tills man reser sig.
 - `/?prova=skridskolopp` visar samma sak utan spel.
 - Tolkning, ej bekräftad: ljudsignal i stället för uppläsning.
 
@@ -42,8 +51,8 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Skär tätare än 0,3 sekunder räknas inte, så att skakningar inte ger fart.
 - Utslaget mäts mot kroppens bredd (15 procent åt sidan), så att man inte behöver nå bildens kanter.
 - Efter 2 sekunder åt ett håll börjar nissen driva, och når drivan från mitten på 2,5 sekunder. Varje skär för tillbaka mot mitten.
-- Heatet slutar när alla anslutna är i mål eller ute (en avåkning syns 3 sekunder), senast efter 60 sekunder.
-- Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Den som kom i mål får [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218), 80 till 20 över minuten, som tomtepengar. Övriga får 0 (ägaren 2026-12-30, #1218, ersätter potten).
+- Heatet slutar när alla anslutna är i mål, senast efter 2,5 minuter.
+- Placering: i mål efter tid, sedan de andra efter sträcka. Poängen står under [tid och tomtepengar](#tid-och-tomtepengar-ägaren-2027-01-01-1396).
 - [Övning före Redo](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje heat. Minst 2 spelare.
 - Vänster- och högerknappar finns bara bakom ♿-symbolen (ägaren). Växelvisa tryck ger samma fart som skär, och med knappar kan man inte driva.
 - Den som väntar kan öva, utan att något skickas.

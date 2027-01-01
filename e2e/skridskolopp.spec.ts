@@ -120,12 +120,19 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   if (shots) await tv.screenshot({ path: shots + '/tv-akning.png' })
   await skating
 
-  // Den som aldrig gungar håller heatet öppet till tidsgränsen. I det andra heatet lutar alla kvar och åker ut.
+  // Ingen åker ut längre (#1399), så de utan webbläsare skär sig i mål i stället för att vänta in tidsgränsen på 2,5 minuter.
+  let side: 'left' | 'right' = 'left'
+  const inMal = setInterval(() => {
+    side = side === 'left' ? 'right' : 'left'
+    for (const socket of sockets) socket.emit('lean', side, undefined, true)
+  }, 400)
   // Nästa heat börjar utan ny uppställning.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 60000 })
+  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 90000 })
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 20000 })
-  for (const socket of sockets) socket.emit('lean', 'left')
+  // En tappar anslutningen och väntas inte in.
+  sockets.at(-1)!.disconnect()
   await expect(tv.locator('.lopp-framme .resultattabell')).toBeVisible({ timeout: 60000 })
+  clearInterval(inMal)
   await expect(tv.locator('.lopp-framme')).toContainText('Nådde inte målet')
   await expectNothingCut(tv, 'lopp resultat')
   if (shots) await tv.screenshot({ path: shots + '/tv-resultat.png' })

@@ -17,7 +17,7 @@ async function rightGuess(actor: Page, guesser: Page) {
   return phrase
 }
 
-test('Julcharader för två: tre charader var, poäng efter tiden och lika mycket till båda efteråt, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+test('Julcharader för två: tre charader var, poäng efter tiden och hälften till den som visar, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   test.setTimeout(210000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -76,7 +76,8 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
   await klar(phones)
   await redoRound(tv, phones, 2, 6)
   await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
-  await expect(phones[0].getByTestId('own-points')).toHaveText('Du har 0 poäng')
+  // Den som visade får hälften av gissarens poäng (#1397).
+  await expect(phones[0].getByTestId('own-points')).toHaveText(`Du har ${Math.round(Number(first) / 2)} poäng`)
   await expect(phones[1].getByTestId('own-points')).toHaveText(`Du har ${first} poäng`)
   for (const turn of [2, 3, 4, 5, 6]) {
     await expect(tv.getByText(`Omgång ${turn} av 6`)).toBeVisible({ timeout: 15000 })
@@ -87,20 +88,22 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
     }
   }
   await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
-  // Båda har visat och får därför lika mycket som den bästa gissaren: snittet av tre gissningar, högst 80 (#1242).
+  // Båda gissar direkt tre gånger och visar tre gånger: nästan lika mycket, högst 80 (#1242, #1397).
   const paid = phones[0].getByText(/Du fick \d+ tomtepengar i julcharaderna\./)
   await expect(paid).toBeVisible()
   const top = Number((await paid.textContent())!.match(/\d+/)![0])
   expect(top).toBeGreaterThan(60)
   expect(top).toBeLessThanOrEqual(80)
-  for (const phone of phones) await expect(phone.getByText(`Du fick ${top} tomtepengar i julcharaderna.`)).toBeVisible()
+  const other = Number((await phones[1].getByText(/Du fick \d+ tomtepengar i julcharaderna\./).textContent())!.match(/\d+/)![0])
+  expect(other).toBeGreaterThan(60)
+  expect(other).toBeLessThanOrEqual(80)
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: `+${top}`, exact: true })).toHaveCount(2)
-  for (const phone of phones) {
-    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText(`Du fick +${top}`)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: `+${top}`, exact: true })).toHaveCount(top === other ? 2 : 1)
+  for (const [i, phone] of phones.entries()) {
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText(`Du fick +${[top, other][i]}`)
     await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()

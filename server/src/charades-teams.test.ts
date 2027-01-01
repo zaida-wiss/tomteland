@@ -87,6 +87,8 @@ describe('julcharader med lag', () => {
     const other = guessers.find(p => teamOf(s, p) === 2)!
     s = tap(tap(tap(s, one!), other, true, 2000), two!, true, 20000)
     expect([one!, other, two!].map(p => tv(s).points![s.players.indexOf(p)])).toEqual([80, 79, 70])
+    // Den som visar får hälften av det bästa i sitt eget lag (#1397).
+    expect([teamOf(s, one!), teamOf(s, other)].map(team => tv(s).points![s.players.indexOf(actors(s)[team! - 1]!)])).toEqual([40, 40])
     expect(tv(s).acts!.map(act => act.won)).toEqual([[80, 70], [79]])
     const seat = s.players.indexOf(other) + 1
     expect(mine(s, two!).won![mine(s, two!).correct!.indexOf(seat)]).toBe(79)

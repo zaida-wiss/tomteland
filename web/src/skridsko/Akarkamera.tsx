@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { createPortal } from 'react-dom'
 import { ReadyButton, StartaAnda } from '../ReadyCall'
 import { createFollower } from '../lopp/follow'
+import { ruta } from '../lopp/ruta'
 import { createSteps, createTurn, type Step, type StepId, TURN_HOLD, TURN_HOLD_ARM } from '../lopp/steps'
 import { Ljus } from './styrning'
 import { useCamera } from './useCamera'
@@ -176,11 +177,8 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
   // Bilden speglas, som i en spegel: skärmens x är ett minus bildens.
   const x = (image: number) => `${Math.round((1 - image) * 1000) / 10}%`
   const y = (image: number) => `${Math.round(Math.min(1, Math.max(0, image)) * 1000) / 10}%`
-  const out = (side: 'left' | 'right') => side === 'left' ? 1 : -1
-  // Hopplinjen ligger vid golvet, strax ovanför fötterna. Ducklinjen vid axlarna, där duck mäts. Båda hålls inne i bilden.
-  const floor = lines?.floor ?? 1
-  const hopp = Math.min(.95, Math.max(.7, floor - Math.max(.05, lines?.jumpAt ?? 0)))
-  const duck = Math.min(hopp - .15, (lines?.shoulders ?? .4) + (lines?.duckAt ?? .08))
+  // Rutan från knäna till bröstet (#1401). Sidorna ligger där händer och fötter räknas som ute.
+  const box = ruta(lines, camera.ratio)
   // Grönt med bock när man har klarat det, och kvar så.
   const cleared = (id: StepId) => steps.findIndex(s => s.id === id) < step
   const marked = (side: 'left' | 'right') => seen?.arm === side || (seen?.legs ? seen.leg === side : seen?.side === side)
@@ -199,31 +197,28 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
       <div className="akar-yta">
         <div className="akar-bild" style={{ '--ratio': camera.ratio } as CSSProperties}>
           <video ref={camera.video} playsInline muted aria-label="Din kamera" />
-          {!camera.error && <span className="akar-mitt" aria-hidden="true" />}
-          {lines && step >= 2 && (['left', 'right'] as const).map(side => (
-            <span key={side} aria-hidden="true">
-              <span className="akar-streck" data-side={side} data-del="arm" data-lit={lit[side] !== undefined || undefined}
-                style={{ left: x(lines.from + out(side) * lines.arm), top: 0, height: y(lines.armTo) }}>
-                <b>{seen.arm === side ? '✓' : ''}✋</b>
-              </span>
-              <span className="akar-streck" data-side={side} data-del="ben" data-lit={lit[side] !== undefined || undefined}
-                style={{ left: x(lines.from + out(side) * lines.leg), top: y(lines.legFrom), bottom: 0 }}>
-                <b>{(seen.legs ? seen.leg === side : marked(side)) ? '✓' : ''}🦵</b>
-              </span>
-            </span>
-          ))}
-          {/* Hopp- och ducklinjen syns hela tiden, också innan något är mätt och när bara överkroppen syns. */}
-          {turns && !camera.error && (
-            <>
-              <span className="akar-hopp" data-lit={lit.jump !== undefined || undefined} data-next={warned && ahead?.kind === 'jump' || undefined} style={{ top: y(hopp) }} aria-hidden="true">
-                <b>{lit.jump !== undefined || !racing && cleared('hoppa') ? '✓' : '⤴'} HOPPA</b>
-              </span>
-              <span className="akar-duck" data-lit={lit.duck !== undefined || undefined} data-next={warned && ahead?.kind === 'duck' || undefined} style={{ top: y(duck) }} aria-hidden="true">
-                <b>{lit.duck !== undefined || !racing && cleared('ducka') ? '✓' : '⤵'} DUCKA</b>
-              </span>
-              {lines && <span className="akar-du" style={{ top: y(Math.min(.96, floor + lines.offset)) }} aria-hidden="true">● {lines.floor < 1 ? 'fötter' : 'hopp'}</span>}
-              {lines && <span className="akar-du" style={{ top: y(lines.shoulders + lines.offset) }} aria-hidden="true">● du</span>}
-            </>
+          {/* Mittlinjen visar var man ställer sig. Sedan räcker rutan. */}
+          {!camera.error && step < 2 && <span className="akar-mitt" aria-hidden="true" />}
+          {/* En enda form: upp i den med fötterna, ner i den med huvudet, ut ur den med händer och fötter. */}
+          {!camera.error && (turns || lines && step >= 2) && (
+            <div className="akar-ruta" aria-hidden="true" style={{ left: x(box.from + box.half), width: y(2 * box.half), top: y(box.top), height: y(box.bottom - box.top) }}>
+              {lines && step >= 2 && (['left', 'right'] as const).map(side => (
+                <span key={side}>
+                  <span className="akar-streck" data-side={side} data-del="arm" data-lit={lit[side] !== undefined || undefined}><b>{seen.arm === side ? '✓' : ''}✋</b></span>
+                  <span className="akar-streck" data-side={side} data-del="ben" data-lit={lit[side] !== undefined || undefined}><b>{(seen.legs ? seen.leg === side : marked(side)) ? '✓' : ''}🦵</b></span>
+                </span>
+              ))}
+              {turns && (
+                <>
+                  <span className="akar-duck" data-lit={lit.duck !== undefined || undefined} data-next={warned && ahead?.kind === 'duck' || undefined}>
+                    <b>{lit.duck !== undefined || !racing && cleared('ducka') ? '✓' : '⤵'} DUCKA</b>
+                  </span>
+                  <span className="akar-hopp" data-lit={lit.jump !== undefined || undefined} data-next={warned && ahead?.kind === 'jump' || undefined}>
+                    <b>{lit.jump !== undefined || !racing && cleared('hoppa') ? '✓' : '⤴'} HOPPA</b>
+                  </span>
+                </>
+              )}
+            </div>
           )}
           {charge.side && charge.charge > .3 && (
             <span className="akar-laddar" data-side={charge.side} aria-hidden="true">{charge.side === 'left' ? '⬅' : '➡'} <meter value={charge.charge} /></span>

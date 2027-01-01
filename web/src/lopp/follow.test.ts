@@ -78,17 +78,20 @@ function skater({ arm = 0, leg = 0, near = false, weight = 0 }: Limbs) {
 function skate(poses: Limbs[], rounds = 6) {
   const follower = createFollower(W, H)
   const strokes: string[] = [], kinds: string[] = []
+  // Skär som fick full fart, direkt eller när det andra syntes.
+  let whole = 0
   let time = 0, last = follower.update(skater({}), 0)
   for (let step = 0; step < 40; step++, time += 50) follower.update(skater({}), time)
   for (let i = 0; i < rounds; i++) {
     for (const pose of poses) {
       for (let step = 0; step < 8; step++, time += 50) {
         last = follower.update(skater(pose), time)
+        if (last.kind === 'cross' || last.completed) whole++
         if (last.stroke) { strokes.push(last.stroke); kinds.push(last.kind!) }
       }
     }
   }
-  return { strokes, kinds, last }
+  return { strokes, kinds, last, whole }
 }
 
 // Ägaren 2026-12-28, senare: ”vänster hand åt vänster, höger ben åt höger och så tvärt om, så man får en snabb fart”.
@@ -99,6 +102,17 @@ describe('ett skär är diagonalt: ena handen och andra benet', () => {
     expect(strokes.slice(0, 4)).toEqual(['left', 'right', 'left', 'right'])
     expect(strokes.length).toBeGreaterThanOrEqual(10)
     expect(new Set(kinds)).toEqual(new Set(['cross']))
+  })
+
+  // #1396: samma rörelse ska ge samma fart, fast handen kommer före benet.
+  it('handen först och benet sedan blir också ett helt diagonalt skär', () => {
+    const { strokes, whole } = skate([{ arm: 1 }, { arm: 1, leg: -1 }, {}, { arm: -1 }, { arm: -1, leg: 1 }, {}])
+    expect(strokes.slice(0, 4)).toEqual(['left', 'right', 'left', 'right'])
+    expect(whole).toBe(strokes.length)
+  })
+
+  it('bara handen blir aldrig ett helt skär', () => {
+    expect(skate([{ arm: 1 }, {}, { arm: -1 }, {}]).whole).toBe(0)
   })
 
   it('arm och ben åt samma sida räknas för sig, med sidan, så att man kan svänga', () => {

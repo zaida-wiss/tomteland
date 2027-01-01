@@ -7,6 +7,13 @@ export const timePoints = (ms: number, limit: number) => 80 - Math.floor(60 * Ma
 export const MAX_POINTS = 80
 /** Spel med flera turer: snittet av de turer man hade chansen i. Antalet turer ger då inga fler poäng. */
 export const average = (sum: number, turns: number) => turns ? Math.round(sum / turns) : 0
+/** Den som visar eller ritar får hälften av bästa gissarens poäng i den rundan (#1397). */
+export const showPoints = (best: number) => Math.round(best / 2)
+/** Julcharader och Rita-gissa: alla rundor summerade, delat på det man hade chansen till. En runda man visar räknas som en halv. */
+export const sharedPoints = (sum: number, guesses: number, shown: number) => average(sum, guesses + shown / 2)
+/** Skridskoloppet (#1396): en per skär, två för ett diagonalt, högst 40. Den som når mål får 40 till 0 till efter tiden. */
+export const racePoints = (strides: number, ms: number | undefined, limit: number) =>
+  Math.min(40, strides) + (ms === undefined ? 0 : 40 - Math.floor(40 * Math.min(Math.max(ms, 0), limit) / limit))
 /** Gissa tiden: rätt på sekunden ger 80, en minut fel eller mer 20. */
 export const accuracyPoints = (distance: number) => timePoints(distance, 60000)
 /** Bokstavsgröten: 4 poäng per löst ord eller mening, 5 för barn. */

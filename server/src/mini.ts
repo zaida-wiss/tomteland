@@ -4,7 +4,7 @@ import type { Game, RoundContext } from './engine.js'
 import { MIN_PLAYERS } from './limits.js'
 import { startPicked, type Picked } from './playOrder.js'
 import { startRace } from './race.js'
-import { startSkating } from './skating.js'
+import { rides, startSkating } from './skating.js'
 import { startWyr } from './wyr.js'
 
 export type MiniId = 'would-you-rather' | 'skridskor' | 'skridskolopp' | Picked
@@ -31,8 +31,8 @@ export function toMenu(game: Game): Game {
 // och Julcharader, Rita-gissa och Säker på det? räknar sina turer efter antalet spelare.
 const TWICE: MiniId[] = ['gissa-tiden', 'sorteringskampen', 'ballongtavling', 'skridskolopp']
 
-/** Hinderåkningen har sex heat: är man många åker var och en bara en gång per varv. */
-export const skatesOnce = (players: number) => players >= 12
+/** Hinderåkningen: är man många åker var och en bara en gång per varv. */
+export const skatesOnce = (players: number) => rides(players) < 2
 
 /** Efter första varvet: samma spel en gång till, med poängen kvar. Inget resultat när det ska tillbaka till menyn. */
 export function playAgain(game: Game): Game | undefined {

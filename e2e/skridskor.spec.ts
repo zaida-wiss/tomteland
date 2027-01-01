@@ -69,10 +69,10 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   expect(await violations(tv)).toEqual([])
   await setupRound(tv, phones.slice(0, 9))
 
-  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
-  // #1052: tio spelare delas i sex heat, ett per omgång. De som väntar får veta sin tur och kan öva.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 6')
-  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 2')
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(2)
+  // #1398: högst två åker samtidigt, så tio spelare som åker två gånger var ger tio heat. De som väntar får veta sin tur och kan öva.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 10')
+  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 3')
   await expect(phones[4]!.locator('video:not(.awake)')).toHaveCount(0)
   // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Inget passerar förbi för den som vill ha mindre rörelse.
   const bana = tv.locator('.skridsko-bana')
@@ -138,13 +138,12 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-akning.png' })
   }
 
-  // Ingen gör något mer: alla åker in i något, klockan stannar, mobilen säger vad som hände och nästa heat börjar.
+  // Ingen gör något mer: alla åker in i något, mobilen säger vad som hände, och efter tre sekunder åker man vidare.
   await expect(lane(1)).toHaveAttribute('data-out', /^(line|branch|hole|drift)$/, { timeout: 20000 })
-  await expect(lane(1)).toContainText('💥 ')
+  await expect(lane(1)).toContainText('💥')
   const besked = phones[0]!.getByRole('alert')
   await expect(besked).toContainText(/Du (åkte in i|plumsade i|hamnade i)/)
-  await expect(besked).toContainText(/Din tid: \d+,\d s\./)
-  await expect(besked).toContainText('Du kraschade. Titta på TV:n.')
+  await expect(besked).toContainText('Du reser dig strax och åker vidare.')
   // #1159: bara beskedet, ingen kamera och inga knappar att styra med.
   await expect(phones[0]!.locator('.akar-full:not(.akar-ensam)')).toBeHidden()
   await expect(phones[0]!.getByRole('button', { name: 'Vänster', exact: true })).toHaveCount(0)
@@ -154,10 +153,13 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-krasch.png' })
     await tv.screenshot({ path: process.env.BILDER + '/tv-krasch.png' })
   }
-  // #1159: nästa heat börjar utan ny uppställning. Beskedet står kvar hos den som kraschade.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6', { timeout: 45000 })
-  await expect(phones[4]!.getByText('Din tur!')).toBeVisible()
-  await expect(besked).toBeVisible()
+  // #1399: nissen reser sig, och knapparna att styra med kommer tillbaka.
+  await expect(besked).toHaveCount(0)
+  await expect(lane(1)).not.toHaveAttribute('data-out')
+  await expect(phones[0]!.getByRole('button', { name: 'Vänster', exact: true })).toBeVisible()
+  // #1159: nästa heat börjar utan ny uppställning, när alla har nått mål trots krascherna.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 10', { timeout: 60000 })
+  await expect(phones[2]!.getByText('Din tur!')).toBeVisible()
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()

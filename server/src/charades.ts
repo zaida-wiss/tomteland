@@ -6,7 +6,7 @@ import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
 import { splitTeams } from './drawingMatch.js'
 import { remember, turnsFor, wanted } from './turns.js'
-import { average, timePoints } from './timePoints.js'
+import { sharedPoints, showPoints, timePoints } from './timePoints.js'
 
 export type RoundContext = {
   now: number
@@ -342,21 +342,22 @@ export function leaveCharadeResult(game: Game, context: RoundContext): Game {
   return nextTurn({ ...game, summary: undefined, done: [], series: { ...game.series!, index: game.series!.index + 1 } }, context)
 }
 
-// Minispelet är slut: poängen blir tomtepengar. Den som har visat får lika mycket som den som gissat bäst (#974).
+// Minispelet är slut: poängen från alla charader blir tomtepengar (#1397).
 // Den som har lämnat får inget.
 export function endCharades(game: Game): Game {
   const series = game.series
   if (!series || series.done) return game
   if (game.short) game = { ...game, waited: remember(game.waited, series.players, series.shown) }
   const stays = (player: string) => !game.left.includes(player)
-  // Snittet av de charader man kunde gissa, så att antalet turer inte ger fler poäng (#1242).
-  const scores = game.players.map((player, seat) => {
+  // En charad som avbröts för att de andra lämnade räknas inte för den som visade.
+  const round = game.minigame
+  const broken = round ? actsOf(round).filter(act => !act.players.some(p => round.correct?.includes(p)) && act.players.filter(p => stays(p)).length < 2).map(act => act.actor) : []
+  // Delat på de charader man hade chansen i, så att antalet turer inte ger fler poäng (#1242).
+  const payouts = game.players.map((player, seat) => {
     const team = series.teams?.find(members => members.includes(player)) ?? series.players
-    const chances = series.shown.filter(actor => team.includes(actor) && actor !== player).length
-    return average(series.points[seat]!, chances)
+    const guesses = series.shown.filter(actor => team.includes(actor) && actor !== player).length
+    return stays(player) ? sharedPoints(series.points[seat]!, guesses, series.shown.filter(actor => actor === player).length - (broken.includes(player) ? 1 : 0)) : 0
   })
-  const top = Math.max(0, ...scores.filter((_, seat) => stays(game.players[seat]!)))
-  const payouts = game.players.map((player, seat) => !stays(player) ? 0 : series.shown.includes(player) ? top : scores[seat]!)
   const coins = { ...game.coins }
   game.players.forEach((player, seat) => { if (payouts[seat]) coins[player] = (coins[player] ?? 0) + payouts[seat]! })
   return { ...game, ...payouts.some(Boolean) && { coins }, series: { ...series, done: true, payouts } }
@@ -421,6 +422,9 @@ export function guessCard(game: Game, player: string, id: string, context: Round
   const reward = timePoints(playTime - left, playTime)
   const next = { ...round, picks, correct: [...round.correct ?? [], player], won: [...round.won ?? [], reward] }
   points[game.players.indexOf(player)]! += reward
+  // Den första som gissar rätt är den bästa. Den som visar får hälften av det.
+  const act = actOf(round, player)
+  if (!round.correct?.some(p => actOf(round, p).actor === act.actor)) points[game.players.indexOf(act.actor)]! += showPoints(reward)
   // Att alla nu har rätt avgörs av syncCharade, som körs efter varje kommando.
   return { ...game, minigame: next, ...game.series && { series: { ...game.series, points } } }
 }

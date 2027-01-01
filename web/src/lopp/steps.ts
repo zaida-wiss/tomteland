@@ -10,10 +10,10 @@ const START: Step[] = [
   { id: 'mitt', icon: '🧍', text: 'Ställ dig på strecket i mitten' },
   { id: 'armar', icon: '🙆', text: 'Armbågarna ut från kroppen' }
 ]
-export const LOPP_STEPS: Step[] = [...START, { id: 'hoger', icon: '➡', text: 'Höger hand och vänster ben utåt' }, { id: 'vanster', icon: '⬅', text: 'Vänster hand och höger ben utåt' }]
+export const LOPP_STEPS: Step[] = [...START, { id: 'hoger', icon: '➡', text: 'Höger hand och vänster ben ut ur rutan' }, { id: 'vanster', icon: '⬅', text: 'Vänster hand och höger ben ut ur rutan' }]
 export const HINDER_STEPS: Step[] = [...START,
-  { id: 'hoppa', icon: '⤴', text: 'Hoppa över det gröna strecket' }, { id: 'ducka', icon: '⤵', text: 'Ducka under det gula strecket' },
-  { id: 'vanster', icon: '⬅', text: 'Sväng: arm och ben åt vänster' }, { id: 'hoger', icon: '➡', text: 'Sväng: arm och ben åt höger' }]
+  { id: 'hoppa', icon: '⤴', text: 'Hoppa upp i rutan med fötterna' }, { id: 'ducka', icon: '⤵', text: 'Ducka ner i rutan med huvudet' },
+  { id: 'vanster', icon: '⬅', text: 'Sväng: arm och ben ut åt vänster' }, { id: 'hoger', icon: '➡', text: 'Sväng: arm och ben ut åt höger' }]
 
 /** Så länge innan tipset visas. */
 const HINT = 8000
@@ -26,7 +26,7 @@ const HINTS: Record<StepId, string> = {
   vanster: 'Sträck längre ut. Når du inte ut? Gå närmare.', hoger: 'Sträck längre ut. Når du inte ut? Gå närmare.'
 }
 /** Sägs när inställningen släpps förbi, så att ingen undrar. */
-const NOTES: Partial<Record<StepId, string>> = { mitt: 'Vi använder det som syns, till exempel överkroppen.', armar: 'Vi använder ett vanligt mått på strecken.' }
+const NOTES: Partial<Record<StepId, string>> = { mitt: 'Vi använder det som syns, till exempel överkroppen.', armar: 'Vi använder ett vanligt mått på rutan.' }
 
 export function createSteps(steps: Step[], from = 0) {
   let step = from, since: number | undefined, note: string | undefined

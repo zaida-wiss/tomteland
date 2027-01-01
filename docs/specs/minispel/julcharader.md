@@ -46,7 +46,7 @@ Den som gissar rätt får poäng efter hur snabbt det gick: 80 direkt när klock
 - Fel kort eller inget rätt svar ger 0. Fel tryck före det rätta drar inget, men tar tid.
 - Tiden är den servern tar emot det rätta trycket. Ett rätt svar går inte att ändra.
 - Över tio spelare gäller samma klocka i alla lag, och ordningen spelar ingen roll.
-- Den som visar får som förut lika mycket som den som gissat bäst (tolkning).
+- Den som visar får hälften av bästa gissarens poäng i den charaden. Alla charader läggs ihop och delas på det man hade chansen till, där en charad man visar räknas som en halv. Högst 80 ([#1397](https://github.com/zaida-wiss/tomteland/issues/1397), 2027-01-01).
 - TV:ns resultat visar var och ens poäng, mobilen den egna.
 
 ### Antal charader och vem som visar

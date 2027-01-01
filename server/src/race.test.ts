@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
-import { COUNTDOWN, FIRST_COUNTDOWN, HEAT, HOLD, LENGTH, MIN_GAP, raceCloses, ROUND_LIMIT, SOLO_UNDER, STRIDE } from './race.js'
+import { COUNTDOWN, FIRST_COUNTDOWN, HEAT, HOLD, LENGTH, MIN_GAP, RISE, raceCloses, ROUND_LIMIT, SOLO_UNDER, STRIDE } from './race.js'
 
 // Skridskoloppet (#1107). Testgräns: spelmotorns play() och view() med styrd klocka.
 const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
@@ -84,7 +84,9 @@ describe('skridskoloppet', () => {
     expect(racer(game, 2).pos).toBeLessThan(racer(game, 1).pos / 3)
   })
 
-  it('stannar man åt ett håll åker man dit, ut i snödrivan och ur loppet', () => {
+  // Ägaren 2027-01-01 (#1399): man reser sig efter tre sekunder. Ersätter att man är ute ur loppet i snödrivan (#1107).
+  it('stannar man åt ett håll åker man ut i snödrivan, reser sig efter tre sekunder och åker vidare', () => {
+    expect(RISE).toBe(3000)
     let game = go(start())
     now += 100
     game = lean(game, 'p0', 'left')
@@ -92,17 +94,34 @@ describe('skridskoloppet', () => {
     expect(racer(game, 1).x).toBe(0)
     game = until(game, 100 + HOLD + 1000)
     expect(racer(game, 1).x).toBeLessThan(-0.2)
-    game = until(game, 20000)
+    const fell = 100 + HOLD + 2500
+    game = until(game, fell + 1)
     const out = racer(game, 1).out!
-    expect(out.ms).toBeGreaterThan(HOLD + 1000)
-    expect(out.ms).toBeLessThan(HOLD + 5000)
+    expect(out.ms).toBe(fell)
     expect(view(game, 'p0', now).race!.me!.out).toEqual(out)
-    // Klockan står för den som är ute, och gungandet efteråt räknas inte.
-    const pos = racer(game, 1).pos
+    // Den som ligger i drivan kan inte åka.
+    const { pos } = racer(game, 1)
     now += 1000
     game = lean(game, 'p0', 'right')
-    now += 1000
     expect(racer(game, 1)).toMatchObject({ pos, out })
+    game = until(game, fell + RISE)
+    expect(racer(game, 1)).toMatchObject({ pos, x: 0, v: 0 })
+    expect(racer(game, 1).out).toBeUndefined()
+    game = lean(game, 'p0', 'left')
+    now += 1000
+    expect(racer(game, 1).pos).toBeGreaterThan(pos + 1)
+  })
+
+  it('den som har legat i drivan når mål och får tomtepengar för tiden', () => {
+    let game = go(start())
+    now += 100
+    game = lean(game, 'p0', 'left')
+    game = sway(game, { p1: 500 }, 8000)
+    game = sway(game, { p0: 500, p1: 500 }, 60000)
+    const results = view(game, undefined, now).race!.results!
+    expect(results.map(r => r.seat)).toEqual([2, 1])
+    expect(results[1]!.ms).toBeGreaterThan(results[0]!.ms! - 1)
+    expect(results[1]!.amount).toBeGreaterThan(40)
   })
 
   it('mitten stoppar avdriften, och gungandet för tillbaka mot mitten', () => {
@@ -119,21 +138,43 @@ describe('skridskoloppet', () => {
     expect(racer(game, 1).x).toBeLessThan(x)
   })
 
-  it('först i mål vinner, loppet fortsätter tills alla är klara och poängen går på tiden till dem som kom i mål', () => {
-    let game = go(start(3))
+  // Ägaren 2027-01-01 (#1396): 2,5 minuter, och tomtepengar efter skären också för den som inte når mål. Ersätter 80 till 20
+  // över en minut och 0 för övriga (#1218).
+  it('först i mål vinner, loppet fortsätter tills alla är klara och skären ger tomtepengar också utan mål', () => {
+    expect(ROUND_LIMIT).toBe(150000)
+    let game = go(start(4))
     const before = { ...game.coins }
+    // Den tredje tar tio skär och stannar sedan i mitten. Den fjärde står stilla.
+    game = sway(game, { p0: 600, p1: 400, p2: 1000 }, 10000)
+    game = lean(game, 'p2', 'mid')
     game = sway(game, { p0: 600, p1: 400 }, ROUND_LIMIT)
     expect(game.race!.finished).toBe(true)
     const results = view(game, undefined, now).race!.results!
-    expect(results.map(r => [r.seat, r.place])).toEqual([[2, 1], [1, 2], [3, 3]])
+    expect(results.map(r => [r.seat, r.place])).toEqual([[2, 1], [1, 2], [3, 3], [4, 4]])
     expect(results[0]!.ms!).toBeLessThan(results[1]!.ms!)
-    expect(results[2]).toMatchObject({ amount: 0 })
     expect(results[2]!.ms).toBeUndefined()
+    // Den som nått mål har fulla 40 för skären, och 40 till 0 efter tiden.
+    expect(results.map(r => r.amount)).toEqual([...[0, 1].map(i => 80 - Math.floor(40 * results[i]!.ms! / ROUND_LIMIT)), 10, 0])
     expect(results[0]!.amount).toBeGreaterThan(results[1]!.amount)
-    // #1218: en minut ger 80 till 20, alltså ett poäng mindre i sekunden.
-    expect([results[0]!.amount, results[1]!.amount]).toEqual([0, 1].map(i => 80 - Math.floor(results[i]!.ms! / 1000)))
     expect(game.coins!.p1! - before!.p1!).toBe(results[0]!.amount)
+    expect(game.coins!.p2! - before!.p2!).toBe(10)
     expect(game.summary).toBe('outcome')
+  })
+
+  it('den som inte når mål behåller tomtepengarna för sina skär', () => {
+    let game = go(start())
+    game = sway(game, { p0: 500 }, 3000)
+    game = until(game, ROUND_LIMIT)
+    const result = view(game, undefined, now).race!.results!.find(r => r.seat === 1)!
+    expect(result.ms).toBeUndefined()
+    expect(result.amount).toBe(6)
+  })
+
+  it('en minut räcker inte alltid, men den som tar det lugnt hinner i mål', () => {
+    const game = sway(go(start()), { p0: 3000, p1: 3000 }, ROUND_LIMIT)
+    const results = view(game, undefined, now).race!.results!
+    expect(results[0]!.ms!).toBeGreaterThan(60000)
+    expect(results[0]!.ms!).toBeLessThan(ROUND_LIMIT)
   })
 
   it('alla får åka, högst fem i taget, en gång var', () => {
@@ -176,18 +217,6 @@ describe('ensam i turordning', () => {
   })
 })
 
-describe('den som har åkt i drivan', () => {
-  it('får veta det även när nästa heat körs, tills loppet är slut', () => {
-    let game = go(start(6))
-    const out = game.race!.heats[0]![0]!
-    now += 100
-    game = lean(game, out, 'left')
-    game = until(game, ROUND_LIMIT)
-    expect(game.race!.round).toBe(2)
-    expect(view(game, out, now).race!.fallen).toMatchObject({ ms: expect.any(Number) })
-  })
-})
-
 describe('diagonala skär', () => {
   it('ger dubbelt så mycket fart som ett vanligt', () => {
     const speed = (full?: true) => {
@@ -197,6 +226,23 @@ describe('diagonala skär', () => {
       return view(game, game.race!.heats[0]![0]!, now).race!.me!.v
     }
     expect(speed(true)).toBeCloseTo(speed() * 2)
+  })
+
+  // #1396: handen och benet kommer sällan exakt samtidigt. Skäret får sin andra hälft när det andra syns, men bara en gång.
+  it('blir lika snabbt när benet kommer strax efter handen', () => {
+    let game = go(start())
+    const player = game.race!.heats[0]![0]!
+    const skate = (side: Side, full?: true) => { game = play(game, { type: 'lean', leans: [{ player, side, at: now, ...full && { full } }] }, context(game.players)) ?? game }
+    const speed = () => view(game, player, now).race!.me!.v
+    now += 1000
+    skate('left')
+    const single = speed()
+    skate('left', true)
+    expect(speed()).toBeCloseTo(single * 2)
+    skate('mid')
+    skate('left', true)
+    expect(speed()).toBeCloseTo(single * 2)
+    expect(game.race!.racers[player]!.strides).toBe(2)
   })
 })
 

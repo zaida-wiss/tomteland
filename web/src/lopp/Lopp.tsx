@@ -69,7 +69,7 @@ function now(race: Race, racer: RaceRacer, elapsed: number): RaceRacer {
 function Bana({ race, names, profiles }: { race: Race, names?: string[], profiles: Profile[] }) {
   const elapsed = useElapsed(race)
   const racers = race.racers.map(racer => now(race, racer, elapsed))
-  const active = racers.filter(r => r.ms === undefined && !r.out)
+  const active = racers.filter(r => r.ms === undefined)
   // Bilden följer den sista som är kvar. Är ingen kvar stannar den hos den som kom längst.
   const camera = active.length ? Math.min(...active.map(r => r.pos)) : Math.max(0, ...racers.map(r => r.pos))
   // Sidorna (#1190) följer mitten av klungan, så att de rör sig när någon åker. Alla räknas, så att de aldrig backar.
@@ -79,7 +79,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
   const goal = place(tag(race.length, camera), horizon)
   return (
     <div className="skridsko-scen">
-      <div className="skridsko-bana lopp-bana" data-follow={Math.round(camera)} data-moving={race.stage === 'racing' && active.length > 0}>
+      <div className="skridsko-bana lopp-bana" data-follow={Math.round(camera)} data-moving={race.stage === 'racing' && active.some(r => !r.out)}>
         {views.map((view, i) => (
           <img key={i} className="skridsko-vy" src={bild(`loppbanan-${i + 1}`)} alt=""
             style={{ '--zoom': view.zoom, '--syns': view.shown, transformOrigin: `${MITT}% ${HORISONT[i]}%` } as CSSProperties} />
@@ -99,7 +99,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
             return (
               <li key={r.seat} data-seat={r.seat} data-pos={Math.round(r.pos)} data-x={round(r.x)} data-out={r.out ? 'drift' : undefined} data-moving={moving || undefined} data-edge={x < 20 ? 'left' : x > 80 ? 'right' : undefined}
                 style={{ ...at(x, y, half * .4, size), zIndex: 2 + Math.round(size * 100) }}>
-                {r.ms !== undefined ? <strong>🏁 {seconds(r.ms)}</strong> : r.out ? <strong>💥 {seconds(r.out.ms)}</strong> : null}
+                {r.ms !== undefined ? <strong>🏁 {seconds(r.ms)}</strong> : r.out ? <strong>💥</strong> : null}
                 <span className="skridsko-nisse">
                   {elf && <Nisse elf={elf} />}
                   {moving && <img className="lopp-is" src={bild('issprut')} alt="" />}
@@ -158,8 +158,9 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
 
   function lean(to: Side, trouble?: Trouble, full?: boolean) {
-    if (sent.current === `${to} ${trouble ?? ''}`) return
-    sent.current = `${to} ${trouble ?? ''}`
+    const news = `${to} ${trouble ?? ''}${full ? ' full' : ''}`
+    if (sent.current === news) return
+    sent.current = news
     send(to, trouble, full)
   }
   function found(seen: Found, time: number) {
@@ -169,6 +170,9 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
       held.current.stroke = time
       setStrides(n => n + 1)
       lean(seen.stroke, undefined, seen.kind === 'cross')
+    } else if (seen.completed) {
+      held.current.stroke = time
+      lean(seen.completed, undefined, true)
     } else if (time - held.current.stroke >= TAP) {
       // Den som blir stående åt ett håll åker dit, som förut. Ett kort utslag är ingenting.
       lean(seen.side !== 'mid' && time - held.current.since >= STAY ? seen.side : 'mid', seen.trouble)
@@ -244,18 +248,18 @@ export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, 
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race
-  // #1159: har man åkt i drivan visas bara det, tills loppet är slut. Servern minns det.
-  const out = me ? me.out : race.fallen
+  // Medan man ligger i drivan visas bara det. Sedan kommer kameran tillbaka, med samma mått (#1399).
+  const out = me?.out
   const crash = out && (
     <HelaSkarmen inline={paused}>
       <div role="alert" className="skridsko-krasch">
         <span aria-hidden="true">❄</span>
         <p>Du hamnade i snödrivan.</p>
-        <p>Din tid: {seconds(out.ms)}. Titta på TV:n.</p>
+        <p>Du reser dig strax och åker vidare.</p>
       </div>
     </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !race.turn && !setup && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !race.turn && !setup)) return <p role="status">Titta på TV:n.</p>
   const resting = !!me?.out || me?.ms !== undefined
   return (
     <div className="skridsko">
@@ -266,9 +270,9 @@ export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, 
       {me?.ms !== undefined && <p role="status">I mål! Din tid: {seconds(me.ms)}. Titta på TV:n.</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising || setup) && (
-        <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
+        <div className="skridsko-styr" hidden={resting}>
           <Styrning count={me ? count : undefined} waiting={waiting} keep="lopp" send={me ? send : () => {}} counts={!me} ready={ready} yourTurn={!!me && !setup && stage === 'countdown'} racing={!!me && stage === 'racing'}
-            hidden={resting || paused || (!me && !!crash)} leave={me || setup ? undefined : () => setPractising(false)} />
+            hidden={resting || paused} leave={me || setup ? undefined : () => setPractising(false)} />
         </div>
       )}
     </div>

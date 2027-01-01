@@ -96,6 +96,8 @@ export function createFollower(width: number, height: number) {
   let body: number | undefined
   const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
   let last: Limb | undefined
+  // Om det senaste skäret redan är diagonalt.
+  let whole = false
   let alone: { side?: Limb, kind?: Kind, since: number } = { since: 0 }
   // Golvet i bilden: den lägsta rad där någon har rört sig, alltså fötterna. Syns de inte når rörelsen nederkanten.
   let floor: number | undefined
@@ -293,7 +295,9 @@ export function createFollower(width: number, height: number) {
   }
 
   /** Bilden är inte spegelvänd: spelarens vänster är bildens höger. */
-  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb, kind?: Kind, same?: Limb,
+  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb, kind?: Kind,
+    /** Det senaste skäret blev diagonalt i efterhand, när den andra lemmen syntes (#1396). */
+    completed?: Limb, same?: Limb,
     span?: number, spanAt?: number, dim?: Limb, jump: boolean, duck: boolean, centred: boolean,
     /** Var strecken går, som andelar av bilden: sidostrecken från `from`, och axlarna med hopp- och ducknivå. */
     lines: { floor: number, armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
@@ -336,8 +340,10 @@ export function createFollower(width: number, height: number) {
     const next = cross ?? plain
     const stroke = next !== last ? next : undefined
     if (stroke) last = stroke
+    const completed = !stroke && cross && !whole ? cross : undefined
+    if (stroke || completed) whole = !!cross
     const centred = found.seen && Math.abs((center ?? 0) - width / 2) < width * .15
-    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, spanAt, dim: dim(), jump, duck, centred, lines: { floor: floor !== undefined && floor >= FEET ? floor : 1, armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
+    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, ...completed && { completed }, same, span, spanAt, dim: dim(), jump, duck, centred, lines: { floor: floor !== undefined && floor >= FEET ? floor : 1, armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
   }
   return { update, calibrate }
 }

@@ -189,12 +189,12 @@ const STUCK_ON: Partial<Record<Kind, (game: Game) => Said>> = {
   }
 }
 
-// Första gången någon åker ut: i loppet, eller på hinderbanan med det hen krockade med.
+// Någon har just fallit: i snödrivan, eller på hinderbanan i det hen krockade med. Man kan falla flera gånger (#1399).
 function fallen(before: Game, after: Game): Said {
   const { race, skating } = after
-  const off = race && Object.entries(race.racers).find(([p, r]) => r.out && !before.race?.racers[p]?.out)
+  const off = race && Object.entries(race.racers).find(([p, r]) => r.out && before.race?.racers[p]?.out?.ms !== r.out.ms)
   if (off) return { sort: 'drivan', player: off[0] }
-  const crash = skating && Object.entries(skating.skaters).find(([p, s]) => s.out && !before.skating?.skaters[p]?.out)
+  const crash = skating && Object.entries(skating.skaters).find(([p, s]) => s.out && before.skating?.skaters[p]?.out?.ms !== s.out.ms)
   if (crash) return { sort: `krasch-${crash[1].out!.kind}`, player: crash[0] }
 }
 
