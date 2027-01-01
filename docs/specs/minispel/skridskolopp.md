@@ -14,6 +14,13 @@ I Bara minispel spelas det en gång till så att alla får köra två gånger ([
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
 
+## Tid och tomtepengar (ägaren 2027-01-01, #1396)
+Beslutat, ej byggt. Gäller före äldre uppgifter här om 60 sekunder och 0 poäng.
+
+- Varje spelare har upp till 2,5 minuter på sig. Heatet slutar tidigare när alla är i mål eller ute.
+- Man får tomtepengar efter hur många skär man har gjort. Öppen fråga: hur det räknas ihop med poängen efter tiden.
+- Olika tempo är kvar: hand och ben tillsammans ger dubbel fart.
+
 ## Flera bredvid varandra (ägaren 2026-12-30, #1284)
 ”Och där ska man också kunna åka flera bredvid varandra om man är många.” Tolkning, ej bekräftad: heaten nedan uppfyller det. Från sex spelare åker högst fem åt gången bredvid varandra, och alla i heatet syns på TV:n. Under sex åker man en i taget.
 

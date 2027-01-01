@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2027-01-01 – Skridskoloppet: 2,5 minuter och tomtepengar efter skären (ägaren, [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)). Ej byggt
+Ägaren: ”det ska vara olika tempon, men jag tycker man kan få 2,5 minuter per spelare att komma i mål även om det går att komma in mycket tidigare. Dessutom behöver man få tomtepengar efter antalet skärningar man gjort”. Ersätter tidsgränsen 60 sekunder och att den som inte når mål får 0 (#1218), bara för loppet. Att hand och ben tillsammans ger dubbel fart är kvar. Hur skären räknas om till tomtepengar är inte beslutat. Står i [loppet](specs/minispel/skridskolopp.md#tid-och-tomtepengar-ägaren-2027-01-01-1396).
+
 ## 2026-12-31 – Misstankevyn enligt ägarens skiss (ägaren, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)). Byggt
 Ägaren: ”Vi ska uppdatera ui och ux såhär”, med [skissen](design/referens/detektivbok-mobil-misstankar.webp). Boken heter ”Detektivbok” i vyn, och varje misstänkt är ett kort med bild, namn, ljudknapp, kryss och fem punkter på en linje. En guldkula visar graden och går att dra. Ersätter fyllda och tomma märken (#575). Krysset finns på skissen och är kvar; det ersätter att krysset skulle bort (2026-12-25). För listan gäller skissen före ”utan reglage” (2026-12-20). Står i [designsystemet](design/DESIGN_SYSTEM.md#fingerstyrning-utan-reglage-beslut-2026-12-20-ägaren).
 
