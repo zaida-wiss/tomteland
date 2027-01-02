@@ -340,5 +340,14 @@
   "samtal-horlurar": "Ta på dig hörlurar eller sänk volymen.",
   "ledtrad-inga-nya": "Här fanns det inga nya ledtrådar att hämta tyvärr.",
   "ledtrad-plats-inne": "Spåren leder till en plats inomhus.",
-  "ledtrad-plats-ute": "Spåren leder till en plats utomhus."
+  "ledtrad-plats-ute": "Spåren leder till en plats utomhus.",
+  "saker-tv-satsa": "Satsa på Ja eller Nej i mobilen. Uppdraget står där.",
+  "saker-tv-rosta": "Klarades uppdraget? Rösta i mobilen.",
+  "saker-tv-klarad": "Klarad!",
+  "saker-tv-inte-klarad": "Inte klarad.",
+  "reaktion-ta-bild": "Visa reaktionen. Ta en bild med mobilen.",
+  "reaktion-rosta": "Rösta på mobilen.",
+  "reaktion-vem": "Vem reagerade bäst?",
+  "sorteringskampen-instruktion": "Ta två skålar per person, med en matsked föremål i varje. Använd två olika sorter, som skiljer sig både i färg och i form. Byt plats på hela innehållet i skålarna. Snabbast korrekt genomförda byte vinner. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat.",
+  "vand-mobilen": "Vänd mobilen med baksidan uppåt."
 }

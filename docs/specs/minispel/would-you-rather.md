@@ -42,7 +42,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - Tomtepengar (se [Förklaring på TV:n](#förklaring-på-tvn)), köp av nackdelar.
 
 ## Öppet (måste avgöras)
-- Uppläsning (inte längre öppet): nissrösten från Julcharader, skapad i förväg med röstskriptet (beslut 2026-12-23). 240 korta klipp: 40 frågor och 200 svar. Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
+- Uppläsning (inte längre öppet): nissrösten från Julcharader, skapad i förväg med röstskriptet (beslut 2026-12-23). 240 korta klipp: 40 frågor och 200 svar. Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n läser frågan av sig själv (#1407).
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
 - Taket "upp till 30" spelare (koden tillåter 2–30 sedan #234; TV-panelen är inte provad över 4 än, se #435).

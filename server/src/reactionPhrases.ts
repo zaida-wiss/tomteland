@@ -71,5 +71,10 @@ export const reactionType = (phrase: string) => Object.keys(GROUPS).find(name =>
 
 export const reactionClip = (phrase: string) => `reaktion-${PHRASES.indexOf(phrase) + 1}`
 
-/** Manuset för nissrösten (#929). */
-export const reactionManuscript = (): Record<string, string> => Object.fromEntries(PHRASES.map(phrase => [reactionClip(phrase), phrase]))
+/** Manuset för nissrösten (#929). TV:n säger också vad man ska göra (#1407). */
+export const reactionManuscript = (): Record<string, string> => ({
+  ...Object.fromEntries(PHRASES.map(phrase => [reactionClip(phrase), phrase])),
+  'reaktion-ta-bild': 'Visa reaktionen. Ta en bild med mobilen.',
+  'reaktion-rosta': 'Rösta på mobilen.',
+  'reaktion-vem': 'Vem reagerade bäst?'
+})

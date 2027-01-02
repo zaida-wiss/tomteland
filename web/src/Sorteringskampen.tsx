@@ -73,6 +73,7 @@ export function SorteringskampenTv({ sorting, names, profiles, stop, arrange, re
         <>
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
           <Countdown remaining={sorting.remaining ?? 0} />
+          <ReadAloud clip="vand-mobilen" auto dold />
         </>
       )}
       {sorting.stage === 'preparation' && (
@@ -116,7 +117,8 @@ export function SorteringskampenTv({ sorting, names, profiles, stop, arrange, re
                 ))}
               </ol>
             )}
-            {!balloons && <ReadAloud clip="sorteringskampen-instruktion" shared />}
+            {/* Reglerna läses upp inför första omgången, sedan med knappen (#1407). */}
+            {!balloons && <ReadAloud clip="sorteringskampen-instruktion" auto={(sorting.round ?? 1) === 1} shared />}
           </div>
         </div>
       )}

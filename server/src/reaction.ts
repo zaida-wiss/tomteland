@@ -34,6 +34,8 @@ export type Reaction = {
   finished: boolean
   /** Det senast utskickade skedet. Servern byter det när tiden går ut. */
   phase: 'countdown' | 'photos' | 'showing' | 'voting'
+  /** När bilderna började visas, om alla var klara före tidens slut (#1408). */
+  showStart?: number
   /** När röstningen öppnade. */
   voteStart?: number
   /** Röstare → den som fick rösten, i den här frasen. */
@@ -55,7 +57,7 @@ export function startReaction(players: string[], phrase: string, now: number, qu
 
 export function reactionStage(reaction: Reaction, now: number): 'countdown' | 'photos' | 'showing' | 'voting' | 'done' {
   if (reaction.finished) return 'done'
-  if (reaction.phase === 'voting') return 'voting'
+  if (reaction.phase === 'voting' || reaction.phase === 'showing') return reaction.phase
   if (now < reaction.start) return 'countdown'
   return now < reaction.start + WINDOW ? 'photos' : 'showing'
 }
@@ -110,7 +112,7 @@ export function reactionCloses(reaction: Reaction): number {
   if (phase === 'countdown') return start
   if (phase === 'photos') return start + WINDOW
   if (phase === 'voting') return reaction.voteStart! + VOTE_WINDOW
-  return start + WINDOW + (submitted.length ? submitted.length * SHOW + FETCH_MARGIN : 0)
+  return (reaction.showStart ?? start + WINDOW) + (submitted.length ? submitted.length * SHOW + FETCH_MARGIN : 0)
 }
 
 export function timeoutReaction(game: Game, context: RoundContext): Game | undefined {
@@ -165,7 +167,7 @@ export function castVote(game: Game, player: string, seat: number, context: Roun
   return { ...game, reaction: { ...reaction, votes: { ...reaction.votes, [player]: candidate } } }
 }
 
-/** Tar bort den som har lämnat spelet, och stänger röstningen när alla anslutna som kan rösta har gjort det. */
+/** Tar bort den som har lämnat spelet, och går vidare när alla anslutna är klara: först med bilden (#1408), sedan med rösten. */
 export function syncReaction(game: Game, context?: RoundContext): Game {
   const { reaction } = game
   if (!reaction || reaction.finished) return game
@@ -176,7 +178,13 @@ export function syncReaction(game: Game, context?: RoundContext): Game {
     next = { ...game, reaction: { ...reaction, players: reaction.players.filter(stays), submitted: reaction.submitted.filter(stays), votes } }
   }
   const current = next.reaction!
-  if (!context || current.phase !== 'voting') return next
+  if (!context) return next
+  if (current.phase === 'photos') {
+    const here = current.players.filter(p => context.online.includes(p))
+    return here.length && here.every(p => current.submitted.includes(p))
+      ? { ...next, reaction: { ...current, phase: 'showing', showStart: context.now } } : next
+  }
+  if (current.phase !== 'voting') return next
   const waiting = current.players.filter(p => context.online.includes(p) && current.votes[p] === undefined && current.submitted.some(other => other !== p))
   const someone = current.players.some(p => context.online.includes(p))
   return someone && !waiting.length ? closeVoting(next, context.now) : next

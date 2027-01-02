@@ -40,4 +40,4 @@ Verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
 Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och två eller fler delade ettor spelar om (#633, se beslut 2026-12-25). Andelen från en sen stoppare fördelas med tabellen för antalet i tid, ensam i tid får hela potten och avrundningsresten går till vinnaren (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #515. Listan sorteras efter 5 sekunder. Se [beslutet](../../DECISIONS.md).
 
 ## Uppläsning (ägaren 2026-12-27, #929)
-Instruktionen på TV:n och beskedet till den som passerat gränsen har en ljudknapp.
+TV:n läser själv upp instruktionen under nedräkningen (#1407). Den och beskedet till den som passerat gränsen har en ljudknapp.

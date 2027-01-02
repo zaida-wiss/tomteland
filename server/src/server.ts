@@ -723,7 +723,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const reaction = acceptPhoto(game.reaction, current.vault, memberKey, photo, now())
         if (!reaction) return acknowledge(false)
         try {
-          await commit(current, { ...game, reaction }, false)
+          // Var det den sista bilden visas de direkt (#1408).
+          const shown = play({ ...game, reaction }, { type: 'sync' }, { now: now(), online: online(current) })
+          await commit(current, shown ?? { ...game, reaction }, false)
         } catch (error) {
           current.vault.delete(memberKey)
           throw error
@@ -827,8 +829,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         } else if (!tvLeft && (game?.summary || game?.news)) {
           // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
-        } else if (!tvLeft && game?.reaction?.phase === 'voting' && !game.reaction.finished) {
-          // Röstningen i Reaktionsfoto väntar inte på den som kopplat från (#530).
+        } else if (!tvLeft && game?.reaction && ['photos', 'voting'].includes(game.reaction.phase) && !game.reaction.finished) {
+          // Bilderna och röstningen i Reaktionsfoto väntar inte på den som kopplat från (#530, #1408).
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.

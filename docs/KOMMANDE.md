@@ -4,6 +4,11 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- TV:n läser upp av sig själv i minispelen, och Reaktionsfoto har ljudknapp i mobilen (byggt) – [#1407](https://github.com/zaida-wiss/tomteland/issues/1407)
+- Reaktionsfoto: frasen syns i mobilen, och bilderna visas så fort alla har skickat (byggt) – [#1408](https://github.com/zaida-wiss/tomteland/issues/1408)
+- Skridskokameran: fast ruta, spelaren går närmare eller längre bort, zoom, och grön blink när armar och ben är i rätt zon – [#1409](https://github.com/zaida-wiss/tomteland/issues/1409)
+- TV:n läser upp av sig själv i resten av vyerna, och nissrösten hörs lika starkt som berättaren – [#1410](https://github.com/zaida-wiss/tomteland/issues/1410)
+- Stå över bilden i Reaktionsfoto, så att de andra slipper vänta (ska grillas) – [#1411](https://github.com/zaida-wiss/tomteland/issues/1411)
 - Skridskoloppet: 2,5 minuter, tomtepengar efter skären och jämnare räkning av skär (byggt; prova på riktig mobil) – [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)
 - Skridskokameran: hängande armar kan mätas som utsträckta på en stor spelare – [#1402](https://github.com/zaida-wiss/tomteland/issues/1402)
 - Skridskokameran: en ruta från knän till bröst i stället för streck (byggt; prova på riktig mobil) – [#1401](https://github.com/zaida-wiss/tomteland/issues/1401)

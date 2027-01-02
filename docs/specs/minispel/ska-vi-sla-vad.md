@@ -38,7 +38,7 @@ Inga.
 Inga.
 
 ## Uppläsning (ägaren 2026-12-27, #929)
-Utmaningen har en ljudknapp på TV:n, utom medan klockan går, och på mobilen även då (#1013). Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.
+TV:n läser själv upp att man ska satsa, utmaningen före klockan, röstfrågan och om den klarades (#1407). Utmaningen har en ljudknapp på TV:n, utom medan klockan går, och på mobilen även då (#1013). Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.
 
 ## TV:n visar vems tur det är (#799)
 TV:n visar namnet och en stor bild av den nisse som gör utmaningen, i lag en bild var.

@@ -40,6 +40,24 @@ it('TV:n har en ljudknapp vid frasen', () => {
   expect(markup).toContain('aria-label="Läs upp"')
 })
 
+// #1408: man ser vad man ska reagera på i mobilen. #1407: och kan få det uppläst.
+it('mobilen visar frasen med en ljudknapp före och medan man tar bilder', () => {
+  for (const stage of ['countdown', 'photos'] as const) {
+    const markup = renderToStaticMarkup(<ReaktionMobil reaction={{ stage, phrase: 'En fras', clip: 'reaktion-1', remaining: 10000, round: 1, rounds: 6, me: { sent: false } }} send={async () => true} vote={nothing} />)
+    expect(markup).toContain('En fras')
+    expect(markup).toContain('aria-label="Läs upp"')
+    // Frasen är ingen hemlighet.
+    expect(markup).not.toContain('hörlurar')
+  }
+})
+
+it('frågan under röstningen har en ljudknapp i mobilen, men inte på TV:n där collaget behöver platsen', () => {
+  const voting = { stage: 'voting', phrase: 'En fras', clip: 'reaktion-1', remaining: 40000, round: 1, rounds: 6 } as const
+  const phone = renderToStaticMarkup(<ReaktionMobil reaction={{ ...voting, me: { sent: true, voted: false, candidates: [2] } }} send={async () => true} vote={nothing} />)
+  expect(phone).toContain('aria-label="Läs upp"')
+  expect(renderToStaticMarkup(<ReaktionTv reaction={voting} fetchPhotos={async () => []} />)).not.toContain('Läs upp')
+})
+
 // #531: ett juligt collage medan man röstar. Varje foto har en guldram, ett klistermärke och nissenamnet.
 it('30 foton ger 30 ramar med namn', () => {
   const photos = Array.from({ length: 30 }, (_, i) => ({ seat: i + 1, photo: shot }))

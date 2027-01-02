@@ -241,3 +241,13 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
     : { stopped: false }
   return view
 }
+
+/** Det TV:n läser upp (#1407), samma text som på skärmen. */
+export const sortingManuscript = (): Record<string, string> => ({
+  'sorteringskampen-instruktion':
+    'Ta två skålar per person, med en matsked föremål i varje. Använd två olika sorter, som skiljer sig både i färg och i form. ' +
+    'Byt plats på hela innehållet i skålarna. Snabbast korrekt genomförda byte vinner. ' +
+    'Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. ' +
+    'Du får korsa armarna. Om bara en boll återstår får du flytta den separat.',
+  'vand-mobilen': 'Vänd mobilen med baksidan uppåt.'
+})

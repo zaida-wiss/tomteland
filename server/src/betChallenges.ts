@@ -60,5 +60,10 @@ export const betClip = (pair: number, version: 'adult' | 'child') => `saker-${pa
 /** Manuset för nissrösten (#929): utmaningarna i båda versionerna och frågan om man vill satsa. */
 export const betManuscript = (): Record<string, string> => ({
   ...Object.fromEntries(ORAL_PAIRS.flatMap((pair, i) => (['adult', 'child'] as const).map(v => [betClip(i, v), pair[v].text]))),
+  // TV:n säger det som gäller alla (#1407). Namn och tomtepengar läses aldrig upp.
+  'saker-tv-satsa': 'Satsa på Ja eller Nej i mobilen. Uppdraget står där.',
+  'saker-tv-rosta': 'Klarades uppdraget? Rösta i mobilen.',
+  'saker-tv-klarad': 'Klarad!',
+  'saker-tv-inte-klarad': 'Inte klarad.',
   'saker-satsa': 'Klarar hen det? Välj ja eller nej och hur mycket, och tryck på satsa. Eller avstå.'
 })

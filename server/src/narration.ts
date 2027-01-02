@@ -49,7 +49,7 @@ export function narrationManuscript(): Record<string, string> {
     ...quipManuscript(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
-    // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
+    // Läses upp av sig själv under ballongtävlingens förberedelse (#526, #1407), och igen med ljudknappen.
     'berattare-ballong':
       'Blås upp ballongen i muggen så att muggen följer med. Flytta muggen med ballongen och bara med den. ' +
       'Tappar du en mugg fortsätter du där den hamnade. Snabbast med alla fem muggarna vinner. Stoppa din tid på mobilen. ' +

@@ -23,7 +23,10 @@ test('TV:n visar material och säkerhet, och var och en stoppar sin egen tid', a
   }
   const [first] = phones
   const stop = first.getByRole('button', { name: 'Stopp', exact: true })
+  // TV:n hämtar och läser upp klippet av sig själv (#1407).
+  const sound = tv.waitForResponse(response => response.url().endsWith('/audio/berattare-ballong.mp3'))
   await jump(tv, 'balloons')
+  expect((await sound).ok()).toBe(true)
 
   await expect(tv.getByRole('heading', { name: 'Ballongtävlingen' })).toBeVisible()
   await expect(tv.getByText('4 ballonger och 20 muggar')).toBeVisible()
@@ -37,10 +40,8 @@ test('TV:n visar material och säkerhet, och var och en stoppar sin egen tid', a
     await expectNothingCut(tv, `TV förberedelse ${size.width}`)
   }
 
-  // Klippet finns och spelas.
-  const sound = tv.waitForResponse(response => response.url().endsWith('/audio/berattare-ballong.mp3'))
+  // Hoppet laddade om TV:n, så webbläsaren väntar på ett första tryck. Ett tryck på ljudknappen spelar klippet, och stoppar det inte.
   await tv.getByRole('button', { name: 'Läs upp', exact: true }).click()
-  expect((await sound).ok()).toBe(true)
   await expect(tv.getByRole('button', { name: 'Stoppa uppläsning' })).toBeVisible()
 
   await expect(stop).toBeEnabled({ timeout: 80000 })

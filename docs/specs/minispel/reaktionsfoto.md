@@ -8,7 +8,7 @@ Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i
 Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som hade bäst reaktion på bilden. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor
-Inga om reglerna.
+Ska man kunna stå över bilden, så att de andra slipper vänta ([#1411](https://github.com/zaida-wiss/tomteland/issues/1411))?
 
 ## Beslut
 - Reaktionsfoto är ett av de tio minispelen (2026-12-23).
@@ -16,7 +16,7 @@ Inga om reglerna.
 - Alla tävlar samtidigt och var för sig. TV:n visar en rolig fras och räknar ner, och var och en tar bilder på sig själv med sin egen mobil (2026-12-23).
 - Man spelar sex omgångar, en fras i varje (#1011, 2026-12-27; ersätter tre fraser, 2026-12-23). Tolkning, ej bekräftad: en omgång är en fras med bilder, visning, collage och röstning.
 - Fraserna ska väcka samma väntade reaktion hos alla, så att man inte kan tycka olika om dem. De ska vara så roliga att man skrattar bara man hör dem (2026-12-23). Se [fraserna](REAKTIONSFOTO_FRASER.md).
-- Man får ta hur många bilder man vill per fras, inom 40 sekunder (2026-12-23). Tolkning: man väljer själv vilken bild som ska vara med. Väljer man ingen används den senaste.
+- Man får ta hur många bilder man vill per fras, inom 40 sekunder (2026-12-23). Har alla anslutna skickat sin bild visas bilderna direkt (ägaren 2027-01-02, #1408). Tolkning: man väljer själv vilken bild som ska vara med. Väljer man ingen används den senaste.
 - Ändrat 2026-12-26 (#833, ägaren): kameran är framme och man tar flera bilder. Varje bild blir en miniatyr i en rad under kamerabilden. Trycker man på en miniatyr visas den stort där kamerabilden syns, och från den stora vyn väljer man vilken bild som skickas. "Ta om bilden" visar kameran igen, och nästa bild läggs till i raden. Förhandsvisningen är större än tidigare.
 - Det går att zooma in och ut medan kameran är igång, som [överallt där spelet använder kameran](../../design/DESIGN_SYSTEM.md) (2026-12-23).
 - Först visar TV:n bilderna en i taget, så att varje spelare är i fokus i 2 sekunder. Därefter rullar alla bilder fram i ett kreativt, pampigt och juligt collage med klistermärken, glitter och pärlor, medan man röstar (2026-12-23). Med 30 spelare tar genomgången 1 minut per fras.
@@ -26,7 +26,7 @@ Inga om reglerna.
 - Bilderna tonas snyggt in och ut med mjuka, härliga övergångar (2026-12-23). Tolkning: den som har valt minskad rörelse på sin enhet får enkla toningar utan rullning.
 
 ## Så fungerar en omgång i bygget (#529)
-- Tio sekunders nedräkning, sedan 40 sekunder. TV:n visar sedan varje foto i 2 sekunder och därefter collaget medan man röstar.
+- Tio sekunders nedräkning, sedan 40 sekunder eller tills alla anslutna har skickat (#1408). TV:n visar sedan varje foto i 2 sekunder och därefter collaget medan man röstar.
 - Valet skickas av sig självt två sekunder innan tiden går ut, så att det hinner fram.
 - Frasen går inte att pausa. TV:n kan hoppa över den, börja om eller avsluta, och då raderas fotona direkt.
 - Röstningen slutar när alla anslutna har röstat, eller efter 40 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #530.
@@ -43,4 +43,10 @@ Inga om reglerna.
 Inga.
 
 ## Uppläsning (ägaren 2026-12-27, #929)
-Frasen har en ljudknapp på TV:n, med förinspelat klipp i nissrösten.
+Förinspelade klipp i nissrösten. TV:n läser av sig själv (ägaren 2027-01-02, #1407):
+
+- nedräkningen: frasen
+- när bilderna tas: ”Visa reaktionen. Ta en bild med mobilen.” och frasen en gång till
+- röstningen: ”Rösta på mobilen. Vem reagerade bäst?”
+
+TV:n har en ljudknapp vid frasen för att höra den igen, utom under röstningen. Mobilen visar frasen bredvid tiden under nedräkningen och medan bilderna tas (#1408), med en ljudknapp. Frågan under röstningen har också en. Mobilen läser aldrig av sig själv.

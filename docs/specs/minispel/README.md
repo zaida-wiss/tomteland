@@ -210,3 +210,11 @@ Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning 
 
 ## Julmusik (beslut 2026-12-28, #1109)
 Julmusik hörs i bakgrunden på TV:n genom hela spelet och under samtliga minispel, även nya. Inget minispel får stänga av den; bara TV:ns ljudknapp gör det. Den börjar vid första trycket på TV:n och sänks medan berättaren eller ett annat talklipp hörs. Ett nytt talklipp anropar `duckWhile` i [julmusik.ts](../../../web/src/julmusik.ts). Mobilerna och tittarlänken spelar ingen musik. Melodierna och deras ursprung står i [ljudmappens anteckning](../../../web/public/audio/README.md#julmusiken).
+
+## Alla är klara (ägaren 2027-01-02, #1408)
+
+Ägaren: ”Är alla klara så går vi alltid vidare i spelet.” Har alla anslutna spelare gjort sitt väntar spelet aldrig ut klockan. En frånkopplad spelare väntas inte in, utom i Gissa tiden och Sorteringskampen, där klockan går även när mobilen är borta. Gäller även nya minispel.
+
+## TV:n läser upp (ägaren 2027-01-02, #1407)
+
+TV:n läser av sig själv upp det som gäller alla, när det visas. TV:ns ljudknapp i marginalen stänger av det. Mobilen läser bara efter ett tryck. I koden: `auto` på `ReadAloud`, bara i TV-vyer. Namn, poäng och tomtepengar läses inte upp.

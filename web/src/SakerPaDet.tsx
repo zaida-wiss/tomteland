@@ -32,11 +32,11 @@ const duration = ({ seconds, hold }: Challenge) => seconds === null ? undefined
   : `${seconds} sekunder${hold ? ', hela vägen' : ''}`
 
 // Utmaningen och uppläsningen (#929).
-function ChallengeText({ challenge, listen }: { challenge: Challenge, listen: boolean }) {
+function ChallengeText({ challenge, listen, auto }: { challenge: Challenge, listen: boolean, auto?: boolean }) {
   return (
     <>
       <p className="saker-text">{challenge.text}</p>
-      {listen && challenge.clip && <ReadAloud key={challenge.clip} clip={challenge.clip} shared />}
+      {listen && challenge.clip && <ReadAloud key={challenge.clip} clip={challenge.clip} auto={auto} shared />}
     </>
   )
 }
@@ -61,6 +61,9 @@ function Wagers({ bet, names, profiles }: { bet: Bet, names?: string[], profiles
     }))} />
   )
 }
+
+// Det TV:n säger av sig själv i varje läge (#1407). Utmaningen har sitt eget klipp.
+const SAGT: Partial<Record<Bet['stage'], string>> = { betting: 'saker-tv-satsa', vote: 'saker-tv-rosta', result: 'saker-tv-klarad' }
 
 type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 
@@ -87,7 +90,8 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
             })}
           </div>}
           <p className="saker-vem">{label}</p>
-          {!table && challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} />}
+          {!table && challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} auto={stage === 'ready'} />}
+          {SAGT[stage] && <ReadAloud key={stage} clip={stage === 'result' && !bet.cleared ? 'saker-tv-inte-klarad' : SAGT[stage]} auto dold />}
           {stage === 'betting' && <p>Satsa på Ja eller Nej i mobilen. Uppdraget står där. {acted?.length ?? 0} har satsat eller avstått.</p>}
           {stage === 'betting' && missing.length > 0 && <p role="status">Väntar på {missing.length > 6 ? `${missing.length} nissar` : missing.map(who).join(', ')}</p>}
           {stage === 'ready' && challenge && duration(challenge) && <p>{duration(challenge)}</p>}

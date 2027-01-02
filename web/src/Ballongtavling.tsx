@@ -30,7 +30,7 @@ export function BallongInstruktioner({ participants }: { participants: number })
       </div>
       <p>Spelansvarig bestämmer banan. Den ska vara lika för alla. Ni kan komma överens om lättare regler för barnen, till exempel hälften av muggarna.</p>
       <p className="ballong-sakerhet"><span aria-hidden="true">⚠ </span>Var och en har sin egen ballong. Barn under 8 år kan kvävas av ballonger som inte är uppblåsta eller har gått sönder. Barn under 8 år ska ha en vuxen bredvid sig. Plocka bort trasiga ballonger direkt.</p>
-      <ReadAloud clip="berattare-ballong" shared />
+      <ReadAloud clip="berattare-ballong" auto shared />
     </div>
   )
 }

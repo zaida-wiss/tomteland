@@ -48,6 +48,25 @@ describe('en fras', () => {
     expect(view(game, undefined, NOW + 95000).reaction).toMatchObject({ stage: 'countdown', round: 2 })
   })
 
+  // Ägaren 2027-01-02 (#1408): är alla klara går spelet vidare, utan att vänta ut tiden.
+  it('visar bilderna så fort alla anslutna har skickat', () => {
+    const open = timeout(started(), NOW + 10000)
+    expect(run(submitted(open, ['a', 'b']), { type: 'sync' }, NOW + 15000)!.reaction!.phase).toBe('photos')
+    const game = run(submitted(open, ['a', 'b', 'c']), { type: 'sync' }, NOW + 15000)!
+    expect(view(game, undefined, NOW + 15000).reaction).toMatchObject({ stage: 'showing' })
+    // Tre foton, 2 sekunder var, och en sekund för att hinna hämta dem. Räknat från att den sista skickade.
+    expect(reactionCloses(game.reaction!)).toBe(NOW + 22000)
+    expect(timeout(game, NOW + 22000).reaction).toMatchObject({ phase: 'voting', voteStart: NOW + 22000 })
+  })
+
+  it('väntar varken på den som kopplar från eller lämnar innan bilden är skickad', () => {
+    const open = submitted(timeout(started(), NOW + 10000), ['a', 'b'])
+    expect(run(open, { type: 'sync' }, NOW + 15000, ['a', 'b'])!.reaction!.phase).toBe('showing')
+    expect(run(open, { type: 'leave', player: 'c' }, NOW + 15000, ['a', 'b'])!.reaction!.phase).toBe('showing')
+    // Är ingen ansluten går tiden som vanligt.
+    expect(run(open, { type: 'sync' }, NOW + 15000, [])!.reaction!.phase).toBe('photos')
+  })
+
   it('pekar aldrig ut vem som saknar foto', () => {
     const game = submitted(timeout(started(), NOW + 10000), ['a'])
     for (const player of [undefined, 'b']) {

@@ -108,7 +108,7 @@ export function GissaTidenTv({ timing, names, profiles }: { timing: Timing, name
           <p>Tryck på Stopp när du tror att {goal} har gått.</p>
         </>
       ) : <p className={'gissatiden-text' + (timing.stage === 'done' ? ' gissatiden-klart' : '')}>{timing.stage === 'done' ? 'Klart!' : `Känn efter. Tryck på Stopp när du tror att ${goal} har gått.`}</p>}
-      {(timing.stage === 'countdown' || timing.stage === 'running') && <ReadAloud clip={timing.utslag ? 'gissa-tiden-tv-utslag' : 'gissa-tiden-tv'} shared />}
+      {(timing.stage === 'countdown' || timing.stage === 'running') && <ReadAloud clip={timing.utslag ? 'gissa-tiden-tv-utslag' : 'gissa-tiden-tv'} auto={timing.stage === 'countdown'} shared />}
       {timing.reveal ? <Reveal reveal={timing.reveal} names={names} profiles={profiles} utslag={timing.utslag} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}

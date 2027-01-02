@@ -4,6 +4,7 @@ import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { blandaOrdning } from './wyrOrder'
+import { ReadAloud } from './ReadAloud'
 import { WyrReadAloud, type Reading } from './WyrReadAloudButton'
 import './wyr.css'
 
@@ -56,6 +57,8 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
     <div className="wyr wyr-tv" data-stage={wyr.stage}>
       <small className="wyr-count">Would you rather · fråga {wyr.question} av {wyr.total}</small>
       <h2 className="wyr-question">{wyr.text}</h2>
+      {/* TV:n läser frågan (#1407). Svaren läser var och en i sin mobil, där de står i egen ordning. */}
+      {!reveal && wyr.questionId && <ReadAloud clip={`wyr-fraga-${wyr.questionId}`} auto dold />}
       <div className="wyr-options">
         {wyr.options.map((text, option) => (
           <div key={option} className="wyr-option" data-testid={`wyr-option-${option}`}>

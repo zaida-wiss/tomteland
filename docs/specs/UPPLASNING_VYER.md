@@ -34,7 +34,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | NameStep | Namn | Nej | #604 |
 | Narrator | Berättaren | Nej | #604 |
 | Preparation | Förberedelse | Nej | #604 |
-| Reaktionsfoto | Reaktionsfoto, frasen på TV:n | Ja | - |
+| Reaktionsfoto | Reaktionsfoto, frasen på TV:n och i mobilen, och frågan under röstningen | Ja | - |
 | Resultat | Resultat | Nej | #604 |
 | SakerPaDet | Säker på det?, utmaningen och satsningsfrågan | Ja | - |
 | Slutgissning | Slutgissning | Nej | #604 |
@@ -44,7 +44,9 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 
 ## Kvar i minispelen (#929)
 
-Saknar ljud: röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
+TV:n läser av sig själv i Would you rather (frågan), Gissa tiden, Sorteringskampen, Ballongtävlingen, Säker på det? och Reaktionsfoto (#1407). Resten: [#1410](https://github.com/zaida-wiss/tomteland/issues/1410).
+
+Saknar ljud: röstfrågan i Säker på det? på mobilen, satsningarnas tabell, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
 
 ## Öppet
 

@@ -97,9 +97,9 @@ it('raderar fotot direkt när TV:n hoppar över minispelet', async () => {
 const voteOpen = async () => {
   const { tv, first, second } = await game([])
   expect(await sendPhoto(first, PHOTO)).toBe(true)
-  expect(await sendPhoto(second, PHOTO)).toBe(true)
+  // Alla har skickat: bilderna visas direkt, utan att klockan har gått (#1408).
   const showing = stage(tv, 'showing')
-  now += 40000
+  expect(await sendPhoto(second, PHOTO)).toBe(true)
   await showing
   const voting = stage(first, 'voting')
   now += 5000
@@ -126,4 +126,13 @@ it('röstningen väntar inte på en mobil som kopplar från', async () => {
   first.emit('reactionvote', 2)
   second.close()
   await next
+})
+
+it('bilderna väntar inte på en mobil som kopplar från (#1408)', async () => {
+  const { tv, first, second } = await game([])
+  expect(await sendPhoto(first, PHOTO)).toBe(true)
+  const showing = stage(tv, 'showing')
+  second.close()
+  await showing
+  expect(await fetchPhotos(tv)).toHaveLength(1)
 })

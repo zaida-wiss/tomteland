@@ -87,7 +87,9 @@ export function ReaktionTv({ reaction, names, profiles, fetchPhotos }: { reactio
     <div className="reaktion">
       {stage !== 'done' && stage !== 'voting' && <p>{`Omgång ${round} av ${rounds}`}</p>}
       {stage !== 'done' && <p className={'reaktion-fras' + (visible ? ' liten' : '')} data-testid="fras">{phrase}</p>}
-      {stage !== 'done' && stage !== 'voting' && clip && <ReadAloud key={clip} clip={clip} shared />}
+      {/* TV:n läser själv (#1407): frasen, sedan vad man ska göra och frasen en gång till, och till sist att man ska rösta. */}
+      {stage !== 'done' && stage !== 'voting' && clip && <ReadAloud key={clip} clip={stage === 'photos' ? `reaktion-ta-bild+${clip}` : clip} auto={stage !== 'showing'} shared />}
+      {stage === 'voting' && <ReadAloud clip="reaktion-rosta+reaktion-vem" auto dold />}
       {stage === 'countdown' && <Countdown remaining={remaining ?? 0} label="Nedräkning" />}
       {stage === 'photos' && <><p>Visa reaktionen. Ta en bild med mobilen.</p><Countdown remaining={remaining ?? 0} label="Sekunder kvar" /></>}
       {stage === 'voting' && <>
@@ -153,7 +155,7 @@ export function Rostlista({ candidates, names, vote }: { candidates: number[], n
 
 // Mobilen: kameran är framme och varje tagen bild blir en miniatyr. Den som visas stort skickas in.
 export function ReaktionMobil({ reaction, names, send, vote }: { reaction: Reaction, names?: string[], send: (photo: string) => Promise<boolean>, vote: (seat: number) => void }) {
-  const { stage, remaining, me } = reaction
+  const { stage, phrase, clip, remaining, me } = reaction
   const [camera, setCamera] = useState<MediaStream>()
   const [rolling, setRolling] = useState(false)
   const [photos, setPhotos] = useState<string[]>([])
@@ -269,7 +271,11 @@ export function ReaktionMobil({ reaction, names, send, vote }: { reaction: React
   if (stage === 'voting') return <div className="reaktion">
     {me.voted ? <Vantevy />
       : me.candidates?.length ? <>
-        <p><Countdown remaining={remaining ?? 0} label="Sekunder kvar att rösta" /> Vem reagerade bäst?</p>
+        <div className="reaktion-uppdrag">
+          <Countdown remaining={remaining ?? 0} label="Sekunder kvar att rösta" />
+          <p>Vem reagerade bäst?</p>
+          <ReadAloud clip="reaktion-vem" shared />
+        </div>
         <Rostlista candidates={me.candidates} names={names} vote={vote} />
       </> : <p role="status">Titta på TV:n.</p>}
   </div>
@@ -279,7 +285,12 @@ export function ReaktionMobil({ reaction, names, send, vote }: { reaction: React
   if (!active) return <div className="reaktion"><p role="status">Titta på TV:n.</p></div>
   return (
     <div className="reaktion">
-      <p><Countdown remaining={remaining ?? 0} label={stage === 'countdown' ? 'Nedräkning' : 'Sekunder kvar'} /> {stage === 'countdown' ? 'Gör dig redo' : 'Visa reaktionen'}</p>
+      {/* Det man ska reagera på, samma fras som på TV:n (#1408), med ljudknapp (#1407). */}
+      <div className="reaktion-uppdrag">
+        <Countdown remaining={remaining ?? 0} label={stage === 'countdown' ? 'Nedräkning' : 'Sekunder kvar'} />
+        <p data-testid="fras">{phrase}</p>
+        {clip && <ReadAloud clip={clip} shared />}
+      </div>
       {camera || photos.length > 0 ? (
         <Bildplats photo={big} video={video} preview={preview} stage={zoom.stage} zoom={zoom.zoom} zoomBy={zoom.zoomBy}
           onLoaded={film => {

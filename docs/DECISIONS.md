@@ -3,6 +3,17 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2027-01-02 – TV:n läser upp av sig själv, och mobilen har en ljudknapp (ägaren, [#1407](https://github.com/zaida-wiss/tomteland/issues/1407)). Byggt
+Ägaren: ”Vi behöver fixa så att tvn alltid läser upp allt som gäller alla spelare. Nu i reaktionsfoto läses inget upp och det finns ingen” uppläsningsknapp ”för barn att trycka på i mobilen”. Ersätter att TV:n i minispelen bara läser upp när någon trycker på ljudknappen (#526, #929). Mobilen läser aldrig av sig själv. Namn, poäng och tomtepengar läses fortfarande inte upp. Resten av vyerna: [#1410](https://github.com/zaida-wiss/tomteland/issues/1410).
+
+Tolkningar, ej bekräftade: knappen i mobilen finns för alla, inte bara barn. Sorteringskampens regler läses av sig själva bara inför första omgången. I Would you rather läser TV:n frågan men inte svaren, eftersom de står i olika ordning på mobilerna.
+
+## 2027-01-02 – Är alla klara går spelet vidare, och frasen syns i mobilen (ägaren, [#1408](https://github.com/zaida-wiss/tomteland/issues/1408)). Byggt
+Ägaren: ”Man vill även kunna se vad man ska reagera på i mobilen. Efter att du skickat in så ska bilderna visas upp så fort alla spelare är klara, vi väntar inte i onödan. Är alla klara så går vi alltid vidare i spelet.” Ersätter att Reaktionsfoto alltid väntar ut 40 sekunder (#529). Regeln står i [minispelsreglerna](specs/minispel/README.md#alla-är-klara-ägaren-2027-01-02-1408). Öppet: att kunna stå över bilden, [#1411](https://github.com/zaida-wiss/tomteland/issues/1411).
+
+## 2027-01-02 – Fast ruta och zoom i skridskokameran (ägaren, [#1409](https://github.com/zaida-wiss/tomteland/issues/1409)). Inte byggt
+Ägaren: ”I skridskoåkningen tror jag det är bättre att fyrkanten är fixerad och spelaren anpassar genom att gå närmare eller längre ifrån kameran, plus att man måste kunna zooma in och ut i kameran.” Ersätter, när det är byggt, att rutan anpassar sig efter spelaren (#1401). Ägaren samma dag: ”Om armar och ben går in i rätt zoon så ska det blinka grönt i”. Tolkning, ej bekräftad: zonen blinkar, och en bock eller form visar samma sak.
+
 ## 2027-01-01 – Rättvisa poäng i Rita-gissa och Julcharader (ägaren, [#1397](https://github.com/zaida-wiss/tomteland/issues/1397)). Byggt
 Ägaren: ”alla minispel summerar deltagarnas poäng från alla rundor. Samt att det är en rättvis spridning på poängen”. Gissaren får poäng efter tiden. Den som ritar eller visar får hälften av bästa gissarens poäng i den rundan. Alla rundor läggs ihop och räknas om till högst 80. Ersätter att alla som har ritat eller visat får lika mycket som bästa gissaren (#974), som sedan #1288 gav alla samma summa. Hälften och högst 80 är bekräftat av ägaren 2027-01-01: ”Behåll”. Spel med två varv räknar redan ihop båda. Står i [Rita-gissa](specs/minispel/rita-gissa.md) och [Julcharader](specs/minispel/julcharader.md).
 

@@ -8,6 +8,12 @@
 .reaktion-foto { display: grid; justify-items: center; gap: .3rem; margin: 0; font-size: 1.8rem; animation: reaktion-tona 2s ease-in-out both }
 .reaktion-foto img { height: min(48vh, 30rem); aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #ffd36b; border-radius: 1rem }
 @keyframes reaktion-tona { 0% { opacity: 0 } 20%, 85% { opacity: 1 } 100% { opacity: .2 } }
+/* Tiden, det man ska reagera på och ljudknappen på samma rad (#1408), så att kameran behåller sin plats. */
+.reaktion-uppdrag { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100% }
+.reaktion-uppdrag p { min-width: 0; font-size: 1.1rem; line-height: 1.25; overflow-wrap: anywhere }
+.reaktion-uppdrag .read-aloud { flex: none; width: auto }
+main:not(.tv) .reaktion-uppdrag .read-aloud button { width: 48px; min-width: 48px; height: 48px; padding: 0 }
+main:not(.tv) .reaktion .reaktion-uppdrag .countdown { flex: none; min-width: 2ch; font-size: 2.2rem; text-align: center }
 .reaktion-val { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
 .reaktion-bilder { display: flex; gap: .4rem; max-width: 100%; overflow-x: auto; padding: .2rem }
 .reaktion-bilder button { position: relative; flex: none; width: 40px; height: 52px; padding: 0; border-radius: .4rem; overflow: hidden }
